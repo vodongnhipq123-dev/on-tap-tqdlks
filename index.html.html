@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn Tập Tự Học Tổng Quan Du Lịch & Khách Sạn (Câu 1 – 336)</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --card: #ffffff;
+    --text: #1b2420;
+    --muted: #5c6b64;
+    --primary: #1f6f54;
+    --primary-dark: #16523e;
+    --primary-light: #e6f2ed;
+    --border: #dce4df;
+    --ok-bg: #e7f6ec;
+    --ok-border: #2e8b57;
+    --ok-text: #14532d;
+    --bad-bg: #fdecec;
+    --bad-border: #d9534f;
+    --bad-text: #7f1d1d;
+    --warn-bg: #fff8e7;
+    --warn-border: #d99b26;
+    --shadow: 0 4px 16px rgba(20, 40, 30, 0.06);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+
+  header {
+    background: linear-gradient(135deg, #164e3b 0%, #247a5d 100%);
+    color: #fff;
+    padding: 20px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+  }
+
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-title h1 {
+    margin: 0 0 4px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .header-title p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.92;
+  }
+
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stat-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  main {
+    max-width: 960px;
+    margin: 20px auto 48px auto;
+    padding: 0 16px;
+  }
+
+  .controls-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .filter-group, .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  label.select-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  select, button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  select {
+    background: #fff;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  button {
+    background: #fff;
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  button:hover:not(:disabled) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  button.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  button.btn-primary:hover:not(:disabled) {
+    background: var(--primary-dark);
+    color: #fff;
+  }
+
+  button.btn-active {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+  }
+
+  button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    background: #e6ece8;
+    height: 8px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+
+  .question-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+  }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .badge-chap {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .badge-orig {
+    background: #eef2f0;
+    color: var(--muted);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 650;
+    margin: 0 0 18px 0;
+    color: var(--text);
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: 0.98rem;
+    font-weight: 450;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #f7fbf9;
+  }
+
+  .opt-key {
+    font-weight: 700;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #eef2f0;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .option-btn.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+    font-weight: 600;
+  }
+
+  .option-btn.correct .opt-key {
+    background: var(--ok-border);
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    background: var(--bad-bg);
+    border-color: var(--bad-border);
+    color: var(--bad-text);
+    font-weight: 600;
+  }
+
+  .option-btn.wrong .opt-key {
+    background: var(--bad-border);
+    color: #fff;
+  }
+
+  .option-btn.dimmed {
+    opacity: 0.65;
+  }
+
+  .feedback-box {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--ok-border);
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    display: none;
+  }
+
+  .feedback-box.is-wrong {
+    border-left-color: var(--bad-border);
+    background: var(--warn-bg);
+    color: #4a2e00;
+  }
+
+  .feedback-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 6px;
+  }
+
+  .feedback-detail {
+    font-size: 0.94rem;
+  }
+
+  .nav-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-left, .nav-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .all-mode-container {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .jump-panel {
+    margin-top: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .jump-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .jump-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+    gap: 6px;
+    max-height: 210px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .jump-btn {
+    padding: 6px 4px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    text-align: center;
+  }
+
+  .jump-btn.current {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .jump-btn.answered-ok {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .jump-btn.answered-bad {
+    background: var(--bad-bg);
+    border-color: var(--bad-border);
+    color: var(--bad-text);
+  }
+
+  @media (max-width: 640px) {
+    .question-card {
+      padding: 16px;
+    }
+    .q-text {
+      font-size: 1.03rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Ôn Tập Tự Học: Tổng Quan Du Lịch & Khách Sạn</h1>
+      <p>Bộ 336 câu trắc nghiệm (Chương 1 – Chương 3) · Chọn xong hiện đáp án ngay</p>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill" id="statAnswered">Đã làm: 0 / 0</div>
+      <div class="stat-pill" id="statScore">Đúng: 0 · Sai: 0</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="controls-card">
+    <div class="controls-row">
+      <div class="filter-group">
+        <label class="select-label" for="chapterSelect">Phạm vi ôn:</label>
+        <select id="chapterSelect" onchange="applyFilters()">
+          <option value="all">Tất cả 336 câu (Chương 1 – 3)</option>
+          <option value="1">Chương 1: Tổng quan ngành Du lịch (Câu 1 – 88)</option>
+          <option value="2">Chương 2: Tổng quan Khách sạn (Câu 89 – 208)</option>
+          <option value="3">Chương 3: Tổng quan Nhà hàng (Câu 209 – 336)</option>
+          <option value="wrong">Chỉ ôn lại các câu đã trả lời sai</option>
+        </select>
+
+        <label class="select-label" for="viewModeSelect">Hiển thị:</label>
+        <select id="viewModeSelect" onchange="switchViewMode()">
+          <option value="single">Từng câu một (Tập trung)</option>
+          <option value="list">Danh sách toàn bộ</option>
+        </select>
+      </div>
+
+      <div class="action-group">
+        <button id="shuffleQBtn" class="btn-active" onclick="toggleShuffleQuestions()">Xáo trộn câu: BẬT</button>
+        <button id="shuffleOBtn" class="btn-active" onclick="toggleShuffleOptions()">Xáo trộn đáp án A-D: BẬT</button>
+        <button onclick="resetCurrentSession()">Làm lại bộ này</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap" title="Tiến độ hoàn thành">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+  </section>
+
+  <!-- Chế độ làm từng câu -->
+  <section id="singleModeSection">
+    <div class="question-card" id="singleQuestionCard"></div>
+
+    <div class="jump-panel">
+      <div class="jump-panel-header">
+        <span>Danh sách câu hỏi nhanh (Xanh = Đúng, Đỏ = Sai)</span>
+        <span id="jumpSummary"></span>
+      </div>
+      <div class="jump-grid" id="jumpGrid"></div>
+    </div>
+  </section>
+
+  <!-- Chế độ danh sách tất cả -->
+  <section class="all-mode-container" id="listModeSection"></section>
+</main>
+
+<script>
+const ALL_QUESTIONS = [{"id": 1, "chapter": 1, "question": "Do tính vô hình của dịch vụ du lịch, doanh nghiệp nên làm gì để tạo niềm tin cho khách trước khi mua?", "options": {"A": "Không cần cung cấp thông tin vì khách sẽ tự trải nghiệm", "B": "Cung cấp thông tin, hình ảnh, đánh giá thực tế và cam kết chất lượng rõ ràng", "C": "Yêu cầu khách thanh toán trước toàn bộ", "D": "Cho khách nhận phòng thử miễn phí một đêm"}, "correctLetter": "B", "correctText": "Cung cấp thông tin, hình ảnh, đánh giá thực tế và cam kết chất lượng rõ ràng"}, {"id": 2, "chapter": 1, "question": "Người đang sống tại Việt Nam đi du lịch ra nước ngoài được gọi là khách gì?", "options": {"A": "Khách Outbound", "B": "Khách Domestic", "C": "Khách Long-stay", "D": "Khách Inbound"}, "correctLetter": "A", "correctText": "Khách Outbound"}, {"id": 3, "chapter": 1, "question": "Đối với xã hội, du lịch góp phần vào những nội dung nào?", "options": {"A": "Nâng cao đời sống, giảm nghèo, giao lưu văn hóa, quảng bá hình ảnh, bảo tồn văn hóa", "B": "Bảo vệ tài nguyên, giảm phát thải, khuyến khích năng lượng sạch", "C": "Đặt phòng trực tuyến, thanh toán không tiền mặt, chatbot", "D": "Tăng GDP, thu hút đầu tư, tăng ngoại tệ, tạo việc làm"}, "correctLetter": "A", "correctText": "Nâng cao đời sống, giảm nghèo, giao lưu văn hóa, quảng bá hình ảnh, bảo tồn văn hóa"}, {"id": 4, "chapter": 1, "question": "Vì tính tổng hợp của sản phẩm du lịch, chất lượng chuyến đi của khách phụ thuộc vào điều gì?", "options": {"A": "Chỉ chất lượng của khách sạn", "B": "Chất lượng của tất cả các dịch vụ thành phần và sự phối hợp giữa các nhà cung cấp", "C": "Chỉ thái độ của hướng dẫn viên", "D": "Chỉ giá vé máy bay"}, "correctLetter": "B", "correctText": "Chất lượng của tất cả các dịch vụ thành phần và sự phối hợp giữa các nhà cung cấp"}, {"id": 5, "chapter": 1, "question": "Hệ quả trực tiếp của tính “không thể lưu kho” đối với kinh doanh khách sạn là gì?", "options": {"A": "Phòng có thể để dành bán vào mùa cao điểm", "B": "Khách sạn không cần quan tâm công suất phòng", "C": "Phòng không bán được trong đêm sẽ mất doanh thu của đêm đó", "D": "Doanh thu được cộng dồn sang ngày hôm sau"}, "correctLetter": "C", "correctText": "Phòng không bán được trong đêm sẽ mất doanh thu của đêm đó"}, {"id": 6, "chapter": 1, "question": "Vào mùa thấp điểm, lượng khách giảm, doanh nghiệp du lịch thường làm gì theo giáo trình?", "options": {"A": "Ngừng hoạt động toàn bộ", "B": "Tăng giá phòng để bù doanh thu", "C": "Cắt giảm toàn bộ dịch vụ bổ sung", "D": "Triển khai các chương trình khuyến mãi"}, "correctLetter": "D", "correctText": "Triển khai các chương trình khuyến mãi"}, {"id": 7, "chapter": 1, "question": "Theo giáo trình, ngành du lịch có những đặc điểm cơ bản nào?", "options": {"A": "Tính tổng hợp, tính hữu hình, tính lưu kho, tính ổn định", "B": "Tính độc lập, tính vô hình, tính tồn kho, tính liên tục", "C": "Tính đơn lẻ, tính hữu hình, tính thời vụ, tính tự động", "D": "Tính tổng hợp, tính vô hình, tính không thể lưu kho, tính thời vụ"}, "correctLetter": "D", "correctText": "Tính tổng hợp, tính vô hình, tính không thể lưu kho, tính thời vụ"}, {"id": 8, "chapter": 1, "question": "Hội nghị y khoa quốc tế quy mô lớn với hàng nghìn đại biểu thuộc thành phần nào của MICE?", "options": {"A": "Incentives", "B": "Exhibitions", "C": "Meetings", "D": "Conventions"}, "correctLetter": "D", "correctText": "Conventions"}, {"id": 9, "chapter": 1, "question": "Hoạt động nào sau đây đặc trưng cho du lịch sinh thái?", "options": {"A": "Đi bộ đường dài, ngắm chim, thăm rừng nguyên sinh", "B": "Dự hội chợ triển lãm sản phẩm", "C": "Nhảy dù và nhảy bungee", "D": "Tham quan bảo tàng và di tích lịch sử"}, "correctLetter": "A", "correctText": "Đi bộ đường dài, ngắm chim, thăm rừng nguyên sinh"}, {"id": 10, "chapter": 1, "question": "Điểm khác biệt chính giữa du lịch sinh thái và du lịch nghỉ dưỡng là gì?", "options": {"A": "Du lịch sinh thái chỉ dành cho khách MICE", "B": "Du lịch sinh thái gắn với thiên nhiên và giáo dục ý thức bảo vệ môi trường; nghỉ dưỡng chú trọng thư giãn, phục hồi sức khỏe", "C": "Hai loại hình hoàn toàn giống nhau", "D": "Du lịch sinh thái luôn ở resort cao cấp; nghỉ dưỡng luôn ở rừng"}, "correctLetter": "B", "correctText": "Du lịch sinh thái gắn với thiên nhiên và giáo dục ý thức bảo vệ môi trường; nghỉ dưỡng chú trọng thư giãn, phục hồi sức khỏe"}, {"id": 11, "chapter": 1, "question": "Vai trò nào sau đây là vai trò của du lịch đối với nền kinh tế?", "options": {"A": "Bảo tồn các giá trị văn hóa truyền thống", "B": "Giao lưu văn hóa", "C": "Hạn chế rác thải nhựa", "D": "Tăng nguồn thu ngoại tệ"}, "correctLetter": "D", "correctText": "Tăng nguồn thu ngoại tệ"}, {"id": 12, "chapter": 1, "question": "Ví dụ “không thể đánh giá thái độ phục vụ trước khi tiếp xúc với nhân viên” minh họa cho đặc điểm nào?", "options": {"A": "Tính tổng hợp", "B": "Tính không thể lưu kho", "C": "Tính thời vụ", "D": "Tính vô hình"}, "correctLetter": "D", "correctText": "Tính vô hình"}, {"id": 13, "chapter": 1, "question": "Một làng nghề truyền thống được khôi phục nhờ đón khách du lịch tham quan. Đây là biểu hiện của vai trò nào?", "options": {"A": "Giảm phát thải (vai trò môi trường)", "B": "Tăng trưởng GDP (vai trò kinh tế)", "C": "Thu hút đầu tư nước ngoài (vai trò kinh tế)", "D": "Bảo tồn các giá trị văn hóa truyền thống (vai trò xã hội)"}, "correctLetter": "D", "correctText": "Bảo tồn các giá trị văn hóa truyền thống (vai trò xã hội)"}, {"id": 14, "chapter": 1, "question": "Theo khái niệm du lịch, chuyến đi KHÔNG nhằm mục đích nào sau đây?", "options": {"A": "Định cư lâu dài hoặc tạo thu nhập tại nơi đến", "B": "Học tập, công tác", "C": "Tham quan, nghỉ dưỡng", "D": "Khám phá và các mục đích hợp pháp khác"}, "correctLetter": "A", "correctText": "Định cư lâu dài hoặc tạo thu nhập tại nơi đến"}, {"id": 15, "chapter": 1, "question": "Đặc điểm nào sau đây thuộc du lịch dài ngày?", "options": {"A": "Đòi hỏi chuẩn bị kỹ về tài chính, trang phục, giấy tờ (visa, hộ chiếu) và lịch trình", "B": "Điểm đến trong bán kính 100–200 km", "C": "Hành lý nhẹ nhàng, kế hoạch linh hoạt", "D": "Thường đi ngẫu hứng vào cuối tuần"}, "correctLetter": "A", "correctText": "Đòi hỏi chuẩn bị kỹ về tài chính, trang phục, giấy tờ (visa, hộ chiếu) và lịch trình"}, {"id": 16, "chapter": 1, "question": "Theo giáo trình, du lịch thúc đẩy các ngành kinh tế khác như thế nào?", "options": {"A": "Quốc phòng, an ninh và ngoại giao", "B": "Khai khoáng, luyện kim và hóa chất", "C": "Đóng tàu, điện tử và cơ khí", "D": "Vận tải, thương mại và nông nghiệp"}, "correctLetter": "D", "correctText": "Vận tải, thương mại và nông nghiệp"}, {"id": 17, "chapter": 1, "question": "Trong Bài tập 1 (thảo luận nhóm) của Chương 1, mỗi nhóm có bao nhiêu thời gian trình bày?", "options": {"A": "5 phút/nhóm", "B": "30 phút/nhóm", "C": "10 phút/nhóm", "D": "20 phút/nhóm"}, "correctLetter": "C", "correctText": "10 phút/nhóm"}, {"id": 18, "chapter": 1, "question": "Trong Bài tập 3 (ứng dụng AI) Chương 1, người học đề xuất lịch trình du lịch như thế nào?", "options": {"A": "2 ngày 1 đêm cho khách công vụ", "B": "3 ngày 2 đêm cho khách quốc tế", "C": "1 ngày cho khách nội địa", "D": "7 ngày 6 đêm cho khách MICE"}, "correctLetter": "B", "correctText": "3 ngày 2 đêm cho khách quốc tế"}, {"id": 19, "chapter": 1, "question": "Lợi ích nổi bật của du lịch cộng đồng đối với địa phương là gì?", "options": {"A": "Doanh nghiệp nước ngoài thu toàn bộ lợi nhuận", "B": "Chỉ phát triển các khách sạn 5 sao", "C": "Du khách không cần tiếp xúc với người dân", "D": "Người dân trực tiếp tổ chức, quản lý và hưởng lợi, góp phần vào kinh tế địa phương"}, "correctLetter": "D", "correctText": "Người dân trực tiếp tổ chức, quản lý và hưởng lợi, góp phần vào kinh tế địa phương"}, {"id": 20, "chapter": 1, "question": "Theo giáo trình, người Việt Nam định cư ở nước ngoài về Việt Nam du lịch được xếp vào nhóm khách nào?", "options": {"A": "Khách Outbound", "B": "Khách Domestic", "C": "Khách Inbound", "D": "Khách công vụ"}, "correctLetter": "C", "correctText": "Khách Inbound"}, {"id": 21, "chapter": 1, "question": "Tắm khoáng nóng (Onsen), thiền, yoga, bấm huyệt, detox thuộc dạng du lịch nào?", "options": {"A": "Adventure Tourism", "B": "Incentive Tourism", "C": "Wellness Tourism", "D": "Medical Tourism"}, "correctLetter": "C", "correctText": "Wellness Tourism"}, {"id": 22, "chapter": 1, "question": "Người nước ngoài đi du lịch vào Việt Nam được gọi là khách gì?", "options": {"A": "Khách Inbound", "B": "Khách Transit", "C": "Khách Outbound", "D": "Khách Domestic"}, "correctLetter": "A", "correctText": "Khách Inbound"}, {"id": 23, "chapter": 1, "question": "Theo giáo trình, du lịch phát triển bền vững đối với môi trường sẽ làm gì?", "options": {"A": "Thu hút đầu tư nước ngoài", "B": "Tăng nguồn thu ngoại tệ", "C": "Quảng bá hình ảnh đất nước", "D": "Khuyến khích sử dụng năng lượng sạch"}, "correctLetter": "D", "correctText": "Khuyến khích sử dụng năng lượng sạch"}, {"id": 24, "chapter": 1, "question": "“Quảng bá hình ảnh đất nước” là vai trò của du lịch đối với lĩnh vực nào?", "options": {"A": "Công nghệ", "B": "Môi trường", "C": "Xã hội", "D": "Kinh tế"}, "correctLetter": "C", "correctText": "Xã hội"}, {"id": 25, "chapter": 1, "question": "Theo Bài tập 3 Chương 1, người học sử dụng công cụ AI để so sánh bao nhiêu điểm đến nổi bật tại Việt Nam?", "options": {"A": "Năm điểm đến", "B": "Ba điểm đến", "C": "Mười điểm đến", "D": "Hai điểm đến"}, "correctLetter": "B", "correctText": "Ba điểm đến"}, {"id": 26, "chapter": 1, "question": "Một gia đình người Việt sống tại Cần Thơ đi du lịch Hàn Quốc. Đối với ngành du lịch Việt Nam, đây là khách gì?", "options": {"A": "Khách quá cảnh", "B": "Khách Domestic", "C": "Khách Inbound", "D": "Khách Outbound"}, "correctLetter": "D", "correctText": "Khách Outbound"}, {"id": 27, "chapter": 1, "question": "Trong Bài tập 1 (thảo luận nhóm) của Chương 1, thời gian chuẩn bị là bao lâu?", "options": {"A": "20 phút", "B": "10 phút", "C": "30 phút", "D": "45 phút"}, "correctLetter": "A", "correctText": "20 phút"}, {"id": 28, "chapter": 1, "question": "Lĩnh vực nào sau đây thuộc ngành dịch vụ tổng hợp du lịch theo giáo trình?", "options": {"A": "Lữ hành", "B": "Cơ khí chế tạo", "C": "Dệt may", "D": "Khai khoáng"}, "correctLetter": "A", "correctText": "Lữ hành"}, {"id": 29, "chapter": 1, "question": "Ứng dụng nào sau đây là ứng dụng phổ biến của AI trong du lịch theo giáo trình?", "options": {"A": "Vận chuyển hành lý cho khách", "B": "Xây dựng công trình khách sạn", "C": "Dịch ngôn ngữ thời gian thực", "D": "Dọn dẹp phòng nghỉ"}, "correctLetter": "C", "correctText": "Dịch ngôn ngữ thời gian thực"}, {"id": 30, "chapter": 1, "question": "Một hội chợ quốc tế giới thiệu sản phẩm du lịch tổ chức tại trung tâm hội nghị thuộc thành phần nào của MICE?", "options": {"A": "Meetings", "B": "Incentives", "C": "Conventions", "D": "Exhibitions"}, "correctLetter": "D", "correctText": "Exhibitions"}, {"id": 31, "chapter": 1, "question": "Điểm khác biệt giữa du lịch tâm linh và du lịch văn hóa là gì?", "options": {"A": "Du lịch tâm linh gắn với niềm tin, tín ngưỡng, tôn giáo; du lịch văn hóa tập trung tìm hiểu di sản, lịch sử, phong tục", "B": "Du lịch tâm linh chỉ dành cho người nước ngoài", "C": "Du lịch tâm linh luôn diễn ra ở bảo tàng", "D": "Du lịch văn hóa không bao gồm ẩm thực"}, "correctLetter": "A", "correctText": "Du lịch tâm linh gắn với niềm tin, tín ngưỡng, tôn giáo; du lịch văn hóa tập trung tìm hiểu di sản, lịch sử, phong tục"}, {"id": 32, "chapter": 1, "question": "Theo giáo trình, khách chỉ có thể cảm nhận chất lượng dịch vụ du lịch vào thời điểm nào?", "options": {"A": "Khi ký hợp đồng", "B": "Trong và sau khi trải nghiệm", "C": "Khi xem bảng giá", "D": "Trước khi đặt dịch vụ"}, "correctLetter": "B", "correctText": "Trong và sau khi trải nghiệm"}, {"id": 33, "chapter": 1, "question": "Theo mục tiêu Chương 1, thái độ nào người học cần hình thành?", "options": {"A": "Hạn chế sử dụng công nghệ trong công việc", "B": "Ưu tiên lợi nhuận hơn bảo vệ môi trường", "C": "Có ý thức bảo vệ tài nguyên du lịch và tôn trọng văn hóa địa phương", "D": "Chỉ quan tâm đến khách quốc tế"}, "correctLetter": "C", "correctText": "Có ý thức bảo vệ tài nguyên du lịch và tôn trọng văn hóa địa phương"}, {"id": 34, "chapter": 1, "question": "Khách hàng không thể kiểm tra chất lượng dịch vụ trước khi sử dụng. Đây là đặc điểm nào của ngành du lịch?", "options": {"A": "Tính liên tục", "B": "Tính tổng hợp", "C": "Tính thời vụ", "D": "Tính vô hình"}, "correctLetter": "D", "correctText": "Tính vô hình"}, {"id": 35, "chapter": 1, "question": "Khách du lịch đến Phú Quốc sử dụng đồng thời hàng không, khách sạn, nhà hàng, vui chơi và phương tiện vận chuyển. Ví dụ này cho thấy điều gì?", "options": {"A": "Sản phẩm du lịch là sự kết hợp nhiều dịch vụ, cần sự phối hợp giữa nhiều nhà cung cấp", "B": "Chất lượng dịch vụ có thể kiểm tra trước khi mua", "C": "Sản phẩm du lịch chỉ phụ thuộc vào khách sạn", "D": "Khách có thể lưu kho dịch vụ để dùng sau"}, "correctLetter": "A", "correctText": "Sản phẩm du lịch là sự kết hợp nhiều dịch vụ, cần sự phối hợp giữa nhiều nhà cung cấp"}, {"id": 36, "chapter": 1, "question": "Resort ven biển chỉ đạt công suất 45% vào mùa thấp điểm. Nhóm giải pháp nào phù hợp nhất, kết hợp chuyển đổi số và AI?", "options": {"A": "Cắt giảm nhân sự và dịch vụ bổ sung để giảm chi phí", "B": "Tăng giá phòng để bù doanh thu, giữ nguyên sản phẩm hiện có", "C": "Phân tích dữ liệu khách để dự báo nhu cầu, xây dựng gói ưu đãi mùa thấp điểm, quảng bá trực tuyến và khai thác thêm khách MICE, khách nội địa", "D": "Tạm ngừng bán phòng cho đến mùa cao điểm"}, "correctLetter": "C", "correctText": "Phân tích dữ liệu khách để dự báo nhu cầu, xây dựng gói ưu đãi mùa thấp điểm, quảng bá trực tuyến và khai thác thêm khách MICE, khách nội địa"}, {"id": 37, "chapter": 1, "question": "Xu hướng “du lịch xanh” tập trung vào nội dung nào?", "options": {"A": "Tiết kiệm năng lượng và giảm rác thải nhựa", "B": "Chatbot hỗ trợ khách hàng", "C": "Check-in trực tuyến", "D": "Thanh toán không tiền mặt"}, "correctLetter": "A", "correctText": "Tiết kiệm năng lượng và giảm rác thải nhựa"}, {"id": 38, "chapter": 1, "question": "Vì sao du lịch được xem là “ngành dịch vụ tổng hợp” dưới góc độ kinh tế?", "options": {"A": "Vì do Nhà nước quản lý toàn bộ", "B": "Vì bao gồm nhiều lĩnh vực như lưu trú, ăn uống, vận chuyển, lữ hành, giải trí, mua sắm", "C": "Vì chỉ gồm một lĩnh vực duy nhất là lưu trú", "D": "Vì chỉ phục vụ khách quốc tế"}, "correctLetter": "B", "correctText": "Vì bao gồm nhiều lĩnh vực như lưu trú, ăn uống, vận chuyển, lữ hành, giải trí, mua sắm"}, {"id": 39, "chapter": 1, "question": "Người học dùng AI đề xuất lịch trình 3 ngày 2 đêm cho khách quốc tế, AI đưa giờ mở cửa một điểm tham quan không chính xác. Cách làm đúng là:", "options": {"A": "Giữ nguyên vì AI luôn chính xác", "B": "Gửi ngay cho khách để khách tự kiểm tra", "C": "Kiểm chứng lại với nguồn chính thức, điều chỉnh lịch trình và ghi chú thông tin đã xác minh", "D": "Bỏ điểm tham quan đó mà không cần kiểm tra"}, "correctLetter": "C", "correctText": "Kiểm chứng lại với nguồn chính thức, điều chỉnh lịch trình và ghi chú thông tin đã xác minh"}, {"id": 40, "chapter": 1, "question": "Theo giáo trình, du lịch là hoạt động di chuyển của con người ra khỏi đâu?", "options": {"A": "Nơi cư trú thường xuyên", "B": "Nơi làm việc trong giờ hành chính", "C": "Lãnh thổ quốc gia của mình", "D": "Khu vực trung tâm thành phố"}, "correctLetter": "A", "correctText": "Nơi cư trú thường xuyên"}, {"id": 41, "chapter": 1, "question": "Một khu du lịch chuyển sang dùng năng lượng mặt trời và bỏ ống hút nhựa. Đây là biểu hiện vai trò của du lịch đối với lĩnh vực nào?", "options": {"A": "Văn hóa", "B": "Môi trường", "C": "Xã hội", "D": "Kinh tế"}, "correctLetter": "B", "correctText": "Môi trường"}, {"id": 42, "chapter": 1, "question": "Một công ty tổ chức chuyến du lịch Đà Nẵng thưởng cho 50 nhân viên bán hàng xuất sắc. Hoạt động này thuộc thành phần nào của MICE?", "options": {"A": "Exhibitions", "B": "Meetings", "C": "Incentives", "D": "Conventions"}, "correctLetter": "C", "correctText": "Incentives"}, {"id": 43, "chapter": 1, "question": "Du khách đến đền, chùa, nhà thờ, thánh địa để cầu nguyện, tìm sự bình yên thuộc loại hình nào?", "options": {"A": "Du lịch nghỉ dưỡng", "B": "Du lịch văn hóa", "C": "Du lịch tâm linh", "D": "Du lịch cộng đồng"}, "correctLetter": "C", "correctText": "Du lịch tâm linh"}, {"id": 44, "chapter": 1, "question": "Trong Bài tập 2 Chương 1, người học cần đề xuất ít nhất bao nhiêu giải pháp nâng cao công suất phòng?", "options": {"A": "10 giải pháp", "B": "2 giải pháp", "C": "5 giải pháp", "D": "3 giải pháp"}, "correctLetter": "C", "correctText": "5 giải pháp"}, {"id": 45, "chapter": 1, "question": "Resort ven biển 200 phòng chỉ đạt công suất 45% mùa thấp điểm. Nếu áp dụng giải pháp số hóa và khuyến mãi giúp công suất tăng lên 60%, mỗi đêm bán thêm được bao nhiêu phòng?", "options": {"A": "30 phòng", "B": "90 phòng", "C": "15 phòng", "D": "120 phòng"}, "correctLetter": "A", "correctText": "30 phòng"}, {"id": 46, "chapter": 1, "question": "Điểm đến của du lịch ngắn ngày thường nằm trong bán kính khoảng bao nhiêu từ nơi sinh sống?", "options": {"A": "Trên 2.000 km", "B": "Khoảng 10 – 20 km", "C": "Khoảng 100 – 200 km", "D": "Khoảng 500 – 1.000 km"}, "correctLetter": "C", "correctText": "Khoảng 100 – 200 km"}, {"id": 47, "chapter": 1, "question": "Khách sạn có 300 phòng, công suất đêm qua đạt 70%. Theo đặc điểm không thể lưu kho, số phòng không tạo ra doanh thu trong đêm đó là:", "options": {"A": "70 phòng", "B": "210 phòng", "C": "30 phòng", "D": "90 phòng"}, "correctLetter": "D", "correctText": "90 phòng"}, {"id": 48, "chapter": 1, "question": "Trong MICE, chữ “I” (Incentives) có nghĩa là gì?", "options": {"A": "Hội thảo – hội nghị chuyên ngành quy mô lớn", "B": "Hội họp – các cuộc họp nội bộ, gặp gỡ đối tác", "C": "Triển lãm – hội chợ giới thiệu sản phẩm", "D": "Khen thưởng – chuyến du lịch thưởng cho nhân viên hoặc đại lý xuất sắc"}, "correctLetter": "D", "correctText": "Khen thưởng – chuyến du lịch thưởng cho nhân viên hoặc đại lý xuất sắc"}, {"id": 49, "chapter": 1, "question": "Khách du lịch nghỉ dưỡng thường có đặc điểm nào?", "options": {"A": "Chủ yếu tham dự hội nghị, triển lãm", "B": "Tham gia hoạt động thử thách cảm giác mạnh", "C": "Di chuyển liên tục qua nhiều điểm để khám phá", "D": "Chọn resort, bờ biển, spa để nghỉ ngơi, ít di chuyển nhiều điểm"}, "correctLetter": "D", "correctText": "Chọn resort, bờ biển, spa để nghỉ ngơi, ít di chuyển nhiều điểm"}, {"id": 50, "chapter": 1, "question": "Hành vi nào thể hiện thái độ “tôn trọng văn hóa địa phương” theo mục tiêu Chương 1?", "options": {"A": "Tự ý chạm vào hiện vật trong di tích", "B": "Tìm hiểu và tuân thủ phong tục, trang phục phù hợp khi tham quan đền chùa", "C": "Mặc trang phục tùy ý tại nơi thờ tự", "D": "Chê bai món ăn địa phương trước mặt người dân"}, "correctLetter": "B", "correctText": "Tìm hiểu và tuân thủ phong tục, trang phục phù hợp khi tham quan đền chùa"}, {"id": 51, "chapter": 1, "question": "Đối tượng khách phù hợp nhất với du lịch mạo hiểm là:", "options": {"A": "Gia đình có trẻ nhỏ muốn nghỉ dưỡng yên tĩnh", "B": "Người thích chinh phục thử thách, cảm giác mạnh, khám phá địa hình hiểm trở", "C": "Doanh nhân tham dự hội nghị chuyên ngành", "D": "Người cao tuổi cần nghỉ ngơi phục hồi sức khỏe"}, "correctLetter": "B", "correctText": "Người thích chinh phục thử thách, cảm giác mạnh, khám phá địa hình hiểm trở"}, {"id": 52, "chapter": 1, "question": "Một nhóm bạn từ Hà Nội đi du lịch Đà Lạt 4 ngày. Đây là khách gì xét theo phạm vi lãnh thổ?", "options": {"A": "Khách MICE", "B": "Khách Inbound", "C": "Khách Domestic", "D": "Khách Outbound"}, "correctLetter": "C", "correctText": "Khách Domestic"}, {"id": 53, "chapter": 1, "question": "Hoạt động nào sau đây thể hiện rõ nhất xu hướng du lịch xanh?", "options": {"A": "Khu nghỉ dưỡng dùng sản phẩm thân thiện môi trường và hạn chế nhựa dùng một lần", "B": "Khách sạn cho khách check-in bằng ứng dụng di động", "C": "Nhà hàng nhận thanh toán bằng ví điện tử", "D": "Công ty lữ hành dùng chatbot trả lời khách"}, "correctLetter": "A", "correctText": "Khu nghỉ dưỡng dùng sản phẩm thân thiện môi trường và hạn chế nhựa dùng một lần"}, {"id": 54, "chapter": 1, "question": "Theo góc độ kinh tế, ngành du lịch bao gồm các lĩnh vực nào?", "options": {"A": "Lưu trú, xây dựng, khai khoáng, vận tải biển", "B": "Giải trí, giáo dục, y tế, quốc phòng", "C": "Lưu trú, ăn uống, vận chuyển, lữ hành, giải trí, mua sắm, tổ chức sự kiện", "D": "Ăn uống, sản xuất thực phẩm, chăn nuôi, thủy sản"}, "correctLetter": "C", "correctText": "Lưu trú, ăn uống, vận chuyển, lữ hành, giải trí, mua sắm, tổ chức sự kiện"}, {"id": 55, "chapter": 1, "question": "Theo giáo trình, du lịch nghỉ dưỡng, sinh thái, văn hóa, tâm linh, MICE được phân loại theo tiêu chí nào?", "options": {"A": "Theo phạm vi lãnh thổ", "B": "Theo mục đích chuyến đi", "C": "Theo thời gian", "D": "Theo phương tiện di chuyển"}, "correctLetter": "B", "correctText": "Theo mục đích chuyến đi"}, {"id": 56, "chapter": 1, "question": "Theo góc độ kinh tế, du lịch được xem là gì?", "options": {"A": "Ngành khai thác tài nguyên", "B": "Ngành nông nghiệp dịch vụ", "C": "Ngành sản xuất công nghiệp", "D": "Ngành dịch vụ tổng hợp"}, "correctLetter": "D", "correctText": "Ngành dịch vụ tổng hợp"}, {"id": 57, "chapter": 1, "question": "Để giảm tác động của tính thời vụ, giải pháp nào phù hợp nhất?", "options": {"A": "Chỉ phục vụ khách vào mùa cao điểm", "B": "Giữ nguyên giá cao quanh năm", "C": "Đóng cửa hoàn toàn vào mùa thấp điểm", "D": "Đa dạng hóa sản phẩm, triển khai khuyến mãi mùa thấp điểm và khai thác thêm thị trường khách"}, "correctLetter": "D", "correctText": "Đa dạng hóa sản phẩm, triển khai khuyến mãi mùa thấp điểm và khai thác thêm thị trường khách"}, {"id": 58, "chapter": 1, "question": "Đến các nước có nền y tế phát triển để phẫu thuật, khám chữa bệnh, thẩm mỹ thuộc dạng du lịch nào?", "options": {"A": "Eco Tourism", "B": "Wellness Tourism", "C": "Medical Tourism", "D": "MICE Tourism"}, "correctLetter": "C", "correctText": "Medical Tourism"}, {"id": 59, "chapter": 1, "question": "Một tỉnh miền núi phát triển du lịch cộng đồng: người dân mở homestay, bán đặc sản, biểu diễn văn nghệ truyền thống và giữ rừng để đón khách. Nhận định nào đầy đủ nhất?", "options": {"A": "Du lịch gây hại cho văn hóa nên không nên phát triển", "B": "Du lịch chỉ mang lại vai trò kinh tế", "C": "Du lịch đồng thời mang lại vai trò kinh tế (thu nhập, việc làm), xã hội (giảm nghèo, bảo tồn văn hóa) và môi trường (bảo vệ tài nguyên)", "D": "Du lịch chỉ mang lại vai trò môi trường"}, "correctLetter": "C", "correctText": "Du lịch đồng thời mang lại vai trò kinh tế (thu nhập, việc làm), xã hội (giảm nghèo, bảo tồn văn hóa) và môi trường (bảo vệ tài nguyên)"}, {"id": 60, "chapter": 1, "question": "Trong MICE, chữ “E” (Exhibitions) có nghĩa là gì?", "options": {"A": "Triển lãm – hội chợ, giới thiệu sản phẩm/dịch vụ", "B": "Hội thảo – hội nghị chuyên ngành", "C": "Khen thưởng – chuyến đi thưởng cho nhân viên", "D": "Hội họp – các cuộc họp nội bộ"}, "correctLetter": "A", "correctText": "Triển lãm – hội chợ, giới thiệu sản phẩm/dịch vụ"}, {"id": 61, "chapter": 1, "question": "Ba xu hướng phát triển ngành du lịch được nêu trong Chương 1 là:", "options": {"A": "Chuyển đổi số, ứng dụng AI, du lịch xanh", "B": "Du lịch đại trà, giá rẻ, tiền mặt", "C": "Đặt phòng qua điện thoại, thư tay, fax", "D": "Tăng xây dựng, tăng khai thác, tăng tiêu dùng"}, "correctLetter": "A", "correctText": "Chuyển đổi số, ứng dụng AI, du lịch xanh"}, {"id": 62, "chapter": 1, "question": "Loại hình du lịch do chính cộng đồng người dân địa phương tổ chức, quản lý và hưởng lợi là:", "options": {"A": "Du lịch văn hóa", "B": "Du lịch MICE", "C": "Du lịch sinh thái", "D": "Du lịch cộng đồng"}, "correctLetter": "D", "correctText": "Du lịch cộng đồng"}, {"id": 63, "chapter": 1, "question": "Trong Bài tập 2 (nghiên cứu tình huống) Chương 1, khu nghỉ dưỡng ven biển có công suất phòng mùa thấp điểm là bao nhiêu?", "options": {"A": "65%", "B": "25%", "C": "45%", "D": "85%"}, "correctLetter": "C", "correctText": "45%"}, {"id": 64, "chapter": 1, "question": "Một công ty lữ hành dùng AI hỗ trợ viết nội dung quảng bá và lập kế hoạch kinh doanh. Đây là ứng dụng thuộc xu hướng nào?", "options": {"A": "Du lịch xanh", "B": "Du lịch cộng đồng", "C": "Du lịch tâm linh", "D": "Ứng dụng trí tuệ nhân tạo"}, "correctLetter": "D", "correctText": "Ứng dụng trí tuệ nhân tạo"}, {"id": 65, "chapter": 1, "question": "Một công ty tổ chức cho 200 nhân viên đi Phú Quốc: ngày 1 họp tổng kết, ngày 2 nghỉ dưỡng thưởng cho nhân viên xuất sắc, tối dự Gala Dinner. Nhận định nào đúng nhất?", "options": {"A": "Đây là du lịch outbound vì đi bằng máy bay", "B": "Đây là du lịch cộng đồng vì đi theo nhóm đông", "C": "Đây là du lịch tâm linh vì có hoạt động tập thể", "D": "Đây là du lịch MICE, kết hợp Meetings và Incentives, đồng thời sử dụng dịch vụ tổng hợp của nhiều nhà cung cấp"}, "correctLetter": "D", "correctText": "Đây là du lịch MICE, kết hợp Meetings và Incentives, đồng thời sử dụng dịch vụ tổng hợp của nhiều nhà cung cấp"}, {"id": 66, "chapter": 1, "question": "Một gia đình ở Cần Thơ đi Vũng Tàu (khoảng 200 km) vào thứ Bảy, Chủ nhật để xả stress, hành lý gọn nhẹ. Nhận định nào đúng?", "options": {"A": "Du lịch ngắn ngày, khách Outbound", "B": "Du lịch ngắn ngày (Short-break), khách Domestic", "C": "Du lịch dài ngày, khách Domestic", "D": "Du lịch dài ngày (Long-stay), khách Inbound"}, "correctLetter": "B", "correctText": "Du lịch ngắn ngày (Short-break), khách Domestic"}, {"id": 67, "chapter": 1, "question": "Chủ đề Bài tập 1 (thảo luận nhóm) của Chương 1 là gì?", "options": {"A": "Yếu tố quyết định sự phát triển bền vững của ngành du lịch Việt Nam trong 10 năm tới", "B": "Xây dựng sơ đồ tổ chức khách sạn 3 sao", "C": "Thiết kế menu cho nhà hàng buffet", "D": "Lập kế hoạch kinh doanh cho một khách sạn 5 sao"}, "correctLetter": "A", "correctText": "Yếu tố quyết định sự phát triển bền vững của ngành du lịch Việt Nam trong 10 năm tới"}, {"id": 68, "chapter": 1, "question": "Theo mục tiêu Chương 1, kỹ năng nào người học cần đạt được?", "options": {"A": "Vận hành hệ thống điện, nước của khách sạn", "B": "Chế biến món ăn Âu", "C": "Đánh giá tiềm năng phát triển du lịch của một địa phương", "D": "Lập báo cáo tài chính doanh nghiệp"}, "correctLetter": "C", "correctText": "Đánh giá tiềm năng phát triển du lịch của một địa phương"}, {"id": 69, "chapter": 1, "question": "Theo giáo trình, cuối năm nhu cầu nào thường tăng?", "options": {"A": "Du lịch mạo hiểm leo núi", "B": "Tổ chức hội nghị và tiệc tất niên", "C": "Du lịch biển của gia đình", "D": "Du lịch sinh thái rừng mưa"}, "correctLetter": "B", "correctText": "Tổ chức hội nghị và tiệc tất niên"}, {"id": 70, "chapter": 1, "question": "Vai trò nào sau đây là vai trò của du lịch đối với xã hội?", "options": {"A": "Góp phần giảm nghèo", "B": "Thu hút đầu tư", "C": "Giảm phát thải", "D": "Tăng trưởng GDP"}, "correctLetter": "A", "correctText": "Góp phần giảm nghèo"}, {"id": 71, "chapter": 1, "question": "Yếu tố nào giúp phân biệt chuyến đi du lịch với việc di cư lao động?", "options": {"A": "Du lịch không nhằm định cư lâu dài hoặc tạo thu nhập tại nơi đến", "B": "Du lịch luôn phải đi ra nước ngoài", "C": "Du lịch luôn phải sử dụng máy bay", "D": "Du lịch chỉ dành cho mục đích nghỉ dưỡng"}, "correctLetter": "A", "correctText": "Du lịch không nhằm định cư lâu dài hoặc tạo thu nhập tại nơi đến"}, {"id": 72, "chapter": 1, "question": "Mục đích chủ yếu của du lịch ngắn ngày theo giáo trình là gì?", "options": {"A": "Tham gia các hội nghị quốc tế dài ngày", "B": "Trải nghiệm sâu văn hóa bản địa qua nhiều điểm đến", "C": "Phục hồi sức khỏe trong nhiều tháng", "D": "Giải tỏa căng thẳng, đổi gió nhanh mà không tốn nhiều thời gian và kinh phí"}, "correctLetter": "D", "correctText": "Giải tỏa căng thẳng, đổi gió nhanh mà không tốn nhiều thời gian và kinh phí"}, {"id": 73, "chapter": 1, "question": "Nhảy bungee, leo núi đá, nhảy dù, chèo thuyền vượt thác là hoạt động đặc trưng của loại hình nào?", "options": {"A": "Du lịch sinh thái", "B": "Du lịch mạo hiểm", "C": "Du lịch cộng đồng", "D": "Du lịch nghỉ dưỡng"}, "correctLetter": "B", "correctText": "Du lịch mạo hiểm"}, {"id": 74, "chapter": 1, "question": "Mô hình lưu trú gắn với du lịch cộng đồng, khách sinh sống và ăn uống cùng gia đình người dân, là:", "options": {"A": "Motel", "B": "Condotel", "C": "Resort", "D": "Homestay"}, "correctLetter": "D", "correctText": "Homestay"}, {"id": 75, "chapter": 1, "question": "Du lịch dài ngày (Long-stay/Extended trip) thường có thời gian lưu trú như thế nào?", "options": {"A": "Đúng 2 ngày 1 đêm", "B": "Từ 1 đến 3 ngày vào cuối tuần", "C": "Từ 4 – 5 ngày trở lên, có thể vài tuần hoặc vài tháng", "D": "Chỉ trong ngày, không qua đêm"}, "correctLetter": "C", "correctText": "Từ 4 – 5 ngày trở lên, có thể vài tuần hoặc vài tháng"}, {"id": 76, "chapter": 1, "question": "Đặc điểm nào sau đây thuộc du lịch ngắn ngày?", "options": {"A": "Thường diễn ra cuối tuần, hành lý gọn nhẹ, kế hoạch linh hoạt", "B": "Cần chuẩn bị kỹ visa, hộ chiếu và lịch trình nhiều điểm", "C": "Điểm đến thường xuyên quốc gia, xuyên lục địa", "D": "Thường vào kỳ nghỉ phép năm kéo dài nhiều tuần"}, "correctLetter": "A", "correctText": "Thường diễn ra cuối tuần, hành lý gọn nhẹ, kế hoạch linh hoạt"}, {"id": 77, "chapter": 1, "question": "Trong MICE, chữ “M” (Meetings) có nghĩa là gì?", "options": {"A": "Hội thảo – hội nghị chuyên ngành quy mô lớn", "B": "Triển lãm – hội chợ giới thiệu sản phẩm", "C": "Hội họp – các cuộc họp nội bộ, gặp gỡ đối tác", "D": "Khen thưởng – chuyến du lịch thưởng"}, "correctLetter": "C", "correctText": "Hội họp – các cuộc họp nội bộ, gặp gỡ đối tác"}, {"id": 78, "chapter": 1, "question": "“Thúc đẩy các mô hình du lịch sinh thái” là vai trò của du lịch đối với lĩnh vực nào?", "options": {"A": "Chính trị", "B": "Kinh tế", "C": "Xã hội", "D": "Môi trường"}, "correctLetter": "D", "correctText": "Môi trường"}, {"id": 79, "chapter": 1, "question": "Theo mục tiêu Chương 1, người học cần sử dụng công cụ gì để tìm kiếm và tổng hợp thông tin?", "options": {"A": "Công cụ AI", "B": "Máy fax", "C": "Bản đồ giấy", "D": "Sổ tay ghi chép"}, "correctLetter": "A", "correctText": "Công cụ AI"}, {"id": 80, "chapter": 1, "question": "AI hỗ trợ doanh nghiệp du lịch phân tích đánh giá của khách trên nền tảng trực tuyến nhằm mục đích gì?", "options": {"A": "Thay thế hoàn toàn nhân viên chăm sóc khách hàng", "B": "Tăng giá dịch vụ cho khách phàn nàn", "C": "Xóa bỏ các đánh giá tiêu cực của khách", "D": "Nắm bắt mức độ hài lòng và vấn đề cần cải thiện để nâng cao chất lượng dịch vụ"}, "correctLetter": "D", "correctText": "Nắm bắt mức độ hài lòng và vấn đề cần cải thiện để nâng cao chất lượng dịch vụ"}, {"id": 81, "chapter": 1, "question": "Điểm khác nhau giữa Medical Tourism và Wellness Tourism là gì?", "options": {"A": "Medical chỉ trong nước; Wellness chỉ ở nước ngoài", "B": "Medical gắn với yoga; Wellness gắn với phẫu thuật", "C": "Medical gắn với khám chữa bệnh, phẫu thuật; Wellness gắn với trị liệu tự nhiên như khoáng nóng, thiền, yoga", "D": "Hai dạng này hoàn toàn giống nhau"}, "correctLetter": "C", "correctText": "Medical gắn với khám chữa bệnh, phẫu thuật; Wellness gắn với trị liệu tự nhiên như khoáng nóng, thiền, yoga"}, {"id": 82, "chapter": 1, "question": "Theo khái niệm du lịch, hoạt động di chuyển diễn ra trong khoảng thời gian như thế nào?", "options": {"A": "Chỉ trong ngày, không qua đêm", "B": "Tối thiểu một năm liên tục", "C": "Không giới hạn thời gian", "D": "Một khoảng thời gian nhất định"}, "correctLetter": "D", "correctText": "Một khoảng thời gian nhất định"}, {"id": 83, "chapter": 1, "question": "Theo mục tiêu Chương 1, nội dung kiến thức nào người học cần trình bày được?", "options": {"A": "Khái niệm du lịch theo các quan điểm khác nhau", "B": "Quy trình check-in tại quầy lễ tân", "C": "Công thức tính Food Cost %", "D": "Cơ cấu bộ phận bếp nhà hàng"}, "correctLetter": "A", "correctText": "Khái niệm du lịch theo các quan điểm khác nhau"}, {"id": 84, "chapter": 1, "question": "Trường hợp nào sau đây KHÔNG được xem là du lịch theo khái niệm trong giáo trình?", "options": {"A": "Một nhóm người học đi tham quan học tập tại Huế", "B": "Một nhân viên đi công tác Đà Nẵng 3 ngày rồi trở về", "C": "Một gia đình đi nghỉ dưỡng ở Phú Quốc dịp hè", "D": "Một người chuyển đến thành phố khác để định cư và làm việc lâu dài"}, "correctLetter": "D", "correctText": "Một người chuyển đến thành phố khác để định cư và làm việc lâu dài"}, {"id": 85, "chapter": 1, "question": "Khu du lịch sinh thái muốn vừa tăng khách vừa bảo vệ môi trường. Phương án nào phù hợp nhất với các xu hướng trong Chương 1?", "options": {"A": "Cho khách vào tự do, không giới hạn số lượng", "B": "Dùng AI dự báo lượng khách để giới hạn sức chứa, đặt chỗ trực tuyến, giảm nhựa dùng một lần và giáo dục du khách bảo vệ hệ sinh thái", "C": "Mở rộng xây dựng tối đa để đón nhiều khách nhất", "D": "Chỉ dùng tiền mặt để giảm chi phí công nghệ"}, "correctLetter": "B", "correctText": "Dùng AI dự báo lượng khách để giới hạn sức chứa, đặt chỗ trực tuyến, giảm nhựa dùng một lần và giáo dục du khách bảo vệ hệ sinh thái"}, {"id": 86, "chapter": 1, "question": "“Tư vấn lịch trình cá nhân hóa” là ứng dụng thuộc xu hướng nào?", "options": {"A": "Ứng dụng trí tuệ nhân tạo (AI)", "B": "Du lịch xanh", "C": "Du lịch MICE", "D": "Du lịch cộng đồng"}, "correctLetter": "A", "correctText": "Ứng dụng trí tuệ nhân tạo (AI)"}, {"id": 87, "chapter": 1, "question": "Một du khách Hàn Quốc đến Đà Lạt tham gia khóa thiền, yoga và tắm khoáng nóng 7 ngày. Loại hình du lịch phù hợp nhất là:", "options": {"A": "Medical Tourism (phẫu thuật, khám chữa bệnh)", "B": "Wellness Tourism (du lịch chữa bệnh dạng trị liệu tự nhiên)", "C": "Du lịch MICE", "D": "Du lịch mạo hiểm"}, "correctLetter": "B", "correctText": "Wellness Tourism (du lịch chữa bệnh dạng trị liệu tự nhiên)"}, {"id": 88, "chapter": 1, "question": "Du lịch ngắn ngày (Short-break) thường kéo dài bao lâu?", "options": {"A": "Từ 1 đến 3 ngày", "B": "Từ 4 đến 5 ngày trở lên", "C": "Từ 1 tháng trở lên", "D": "Từ 1 đến 2 tuần"}, "correctLetter": "A", "correctText": "Từ 1 đến 3 ngày"}, {"id": 89, "chapter": 2, "question": "Điểm khác nhau giữa Serviced Apartment và Hostel là gì?", "options": {"A": "Cả hai đều dành riêng cho khách MICE", "B": "Serviced Apartment là phòng tập thể; Hostel là căn hộ cao cấp", "C": "Cả hai đều có hồ bơi riêng cho từng phòng", "D": "Serviced Apartment là căn hộ đầy đủ nội thất cho khách ở ngắn/dài hạn; Hostel là phòng tập thể giá rẻ dùng chung tiện ích"}, "correctLetter": "D", "correctText": "Serviced Apartment là căn hộ đầy đủ nội thất cho khách ở ngắn/dài hạn; Hostel là phòng tập thể giá rẻ dùng chung tiện ích"}, {"id": 90, "chapter": 2, "question": "Theo Chương 2, “quản lý rác thải” và “giảm nhựa dùng một lần” thuộc xu hướng nào?", "options": {"A": "Phát triển bền vững", "B": "Cá nhân hóa dịch vụ", "C": "Ứng dụng AI", "D": "Chuyển đổi số"}, "correctLetter": "A", "correctText": "Phát triển bền vững"}, {"id": 91, "chapter": 2, "question": "Khi xây dựng sơ đồ tổ chức cho khách sạn 5 sao 300 phòng, phương án nào hợp lý nhất?", "options": {"A": "Chỉ cần Tổng Giám đốc và lễ tân", "B": "Có đủ khối Điều hành, Tiền sảnh, Buồng phòng, Ẩm thực, Kinh doanh và Hỗ trợ, phân cấp rõ ràng", "C": "Gộp Buồng phòng và Bếp thành một bộ phận", "D": "Không cần bộ phận An ninh và Kỹ thuật"}, "correctLetter": "B", "correctText": "Có đủ khối Điều hành, Tiền sảnh, Buồng phòng, Ẩm thực, Kinh doanh và Hỗ trợ, phân cấp rõ ràng"}, {"id": 92, "chapter": 2, "question": "Mô hình kết hợp giữa căn hộ chung cư và khách sạn được gọi là:", "options": {"A": "Apartment Hotel (Condotel)", "B": "Glamping", "C": "Boutique Hotel", "D": "Hostel"}, "correctLetter": "A", "correctText": "Apartment Hotel (Condotel)"}, {"id": 93, "chapter": 2, "question": "Trong phối hợp phục vụ đoàn, bộ phận Kế toán đảm nhận việc gì?", "options": {"A": "Phối hợp xử lý tình huống an ninh", "B": "Theo dõi công nợ và xuất hóa đơn", "C": "Đảm bảo hệ thống điện, nước, điều hòa", "D": "Chuẩn bị dịch vụ ăn uống theo lịch trình"}, "correctLetter": "B", "correctText": "Theo dõi công nợ và xuất hóa đơn"}, {"id": 94, "chapter": 2, "question": "Theo giáo trình, chỉ tiêu “điểm hài lòng” được sử dụng để làm gì?", "options": {"A": "Theo dõi chất lượng và cải tiến dịch vụ", "B": "Xác định số phòng có thể bán", "C": "Tính giá phòng bình quân", "D": "Đo mức khai thác phòng"}, "correctLetter": "A", "correctText": "Theo dõi chất lượng và cải tiến dịch vụ"}, {"id": 95, "chapter": 2, "question": "Giặt là và kho vải thuộc khối nào trong khách sạn?", "options": {"A": "Khối Tiền sảnh (Front Office)", "B": "Khối Buồng phòng (Housekeeping)", "C": "Khối Ẩm thực (F&B)", "D": "Khối Kinh doanh"}, "correctLetter": "B", "correctText": "Khối Buồng phòng (Housekeeping)"}, {"id": 96, "chapter": 2, "question": "Sân Golf, Spa, hồ bơi lớn, khu vui chơi trẻ em là chuỗi tiện ích thường thấy ở loại khách sạn nào theo vị trí?", "options": {"A": "Khách sạn ven đường (Motel)", "B": "Khách sạn sân bay (Airport Hotel)", "C": "Khách sạn nghỉ dưỡng (Resort Hotel)", "D": "Khách sạn thành phố (City Hotel)"}, "correctLetter": "C", "correctText": "Khách sạn nghỉ dưỡng (Resort Hotel)"}, {"id": 97, "chapter": 2, "question": "Loại khách sạn có quy mô rất lớn, tích hợp trung tâm hội nghị, ballroom, phục vụ dòng khách MICE là:", "options": {"A": "Convention Hotel", "B": "Boutique Hotel", "C": "Hostel", "D": "Motel"}, "correctLetter": "A", "correctText": "Convention Hotel"}, {"id": 98, "chapter": 2, "question": "Đặc điểm kiến trúc nổi bật của khách sạn núi là gì?", "options": {"A": "Hòa hợp với thiên nhiên, dùng nhiều gỗ, đá, chú trọng giữ ấm (lò sưởi)", "B": "Tích hợp ballroom và phòng họp lớn", "C": "Thiết kế mở hướng biển, hồ bơi vô cực", "D": "Bãi đỗ xe ngay trước cửa phòng"}, "correctLetter": "A", "correctText": "Hòa hợp với thiên nhiên, dùng nhiều gỗ, đá, chú trọng giữ ấm (lò sưởi)"}, {"id": 99, "chapter": 2, "question": "Đối tượng phục vụ chính của khách sạn sân bay (Airport Hotel) là:", "options": {"A": "Khách trekking, trượt tuyết", "B": "Gia đình nghỉ dưỡng dài ngày ven biển", "C": "Tài xế đường dài, khách phượt bằng xe máy", "D": "Hành khách quá cảnh, khách bị hoãn/hủy chuyến, phi hành đoàn"}, "correctLetter": "D", "correctText": "Hành khách quá cảnh, khách bị hoãn/hủy chuyến, phi hành đoàn"}, {"id": 100, "chapter": 2, "question": "Theo ví dụ mối quan hệ giữa các bộ phận ở Chương 2, bộ phận An ninh có vai trò gì?", "options": {"A": "Chuẩn bị dịch vụ ăn uống", "B": "Nhận đặt đoàn và chuyển thông tin", "C": "Xuất hóa đơn cho đoàn", "D": "Phối hợp xử lý các tình huống phát sinh"}, "correctLetter": "D", "correctText": "Phối hợp xử lý các tình huống phát sinh"}, {"id": 101, "chapter": 2, "question": "Khách sạn đạt công suất 100%, lễ tân quá tải, khách chờ nhận phòng lâu. Phương án phối hợp nào đúng nhất?", "options": {"A": "Cho khách vào phòng chưa dọn để giảm thời gian chờ", "B": "Chỉ đề nghị khách chờ cho đến khi hết đông", "C": "Tăng nhân sự lễ tân giờ cao điểm, Buồng phòng ưu tiên phòng khách sắp đến, chuẩn bị hồ sơ/thẻ phòng trước, áp dụng check-in trực tuyến và phục vụ nước tại sảnh", "D": "Yêu cầu khách tự tìm khách sạn khác"}, "correctLetter": "C", "correctText": "Tăng nhân sự lễ tân giờ cao điểm, Buồng phòng ưu tiên phòng khách sắp đến, chuẩn bị hồ sơ/thẻ phòng trước, áp dụng check-in trực tuyến và phục vụ nước tại sảnh"}, {"id": 102, "chapter": 2, "question": "ADR là chỉ tiêu phản ánh điều gì?", "options": {"A": "Mức khai thác phòng", "B": "Hiệu quả doanh thu trên mỗi phòng có thể bán", "C": "Tỷ lệ khách đặt phòng không đến", "D": "Giá phòng bình quân"}, "correctLetter": "D", "correctText": "Giá phòng bình quân"}, {"id": 103, "chapter": 2, "question": "Theo ví dụ Chương 2, khách chỉ biết chất lượng phục vụ của lễ tân khi nào?", "options": {"A": "Sau khi thực hiện thủ tục nhận phòng", "B": "Khi đọc bảng giá phòng", "C": "Khi xem website khách sạn", "D": "Trước khi đặt phòng"}, "correctLetter": "A", "correctText": "Sau khi thực hiện thủ tục nhận phòng"}, {"id": 104, "chapter": 2, "question": "Theo giáo trình, khách sạn bắt đầu có hồ bơi, phòng gym, spa từ hạng nào?", "options": {"A": "1 sao", "B": "4 sao", "C": "3 sao", "D": "2 sao"}, "correctLetter": "B", "correctText": "4 sao"}, {"id": 105, "chapter": 2, "question": "Theo vị trí, khách sạn được phân loại thành những loại nào trong giáo trình?", "options": {"A": "Tư nhân, nhà nước, liên doanh, nhượng quyền", "B": "Thành phố, sân bay, biển, nghỉ dưỡng, núi, ven đường", "C": "Nhỏ, trung bình, lớn, rất lớn", "D": "1 sao, 2 sao, 3 sao, 4 sao, 5 sao"}, "correctLetter": "B", "correctText": "Thành phố, sân bay, biển, nghỉ dưỡng, núi, ven đường"}, {"id": 106, "chapter": 2, "question": "Theo Chương 2, khối Tiền sảnh (Front Office) gồm những bộ phận nào?", "options": {"A": "Nhà hàng, bar, bếp, tiệc, Room Service", "B": "Buồng khách, khu vực công cộng, giặt là, kho vải", "C": "Lễ tân, đặt phòng, quan hệ khách hàng, thu ngân, Concierge, Bellman", "D": "Sales, Marketing, Revenue, Reservation"}, "correctLetter": "C", "correctText": "Lễ tân, đặt phòng, quan hệ khách hàng, thu ngân, Concierge, Bellman"}, {"id": 107, "chapter": 2, "question": "Chủ đầu tư có khu đất đẹp ở Đà Nẵng, muốn có thương hiệu mạnh, hệ thống đặt phòng toàn cầu nhưng vẫn tự kiểm soát tài sản và điều hành hằng ngày. Mô hình phù hợp nhất là:", "options": {"A": "Bán khách sạn cho tập đoàn quốc tế", "B": "Khách sạn tư nhân độc lập không thương hiệu", "C": "Khách sạn nhượng quyền thương hiệu (Franchise)", "D": "Khách sạn nhà nước"}, "correctLetter": "C", "correctText": "Khách sạn nhượng quyền thương hiệu (Franchise)"}, {"id": 108, "chapter": 2, "question": "Vì sao khách sạn phát triển dịch vụ bổ sung như spa, kids club, đặt tour?", "options": {"A": "Để đáp ứng nhu cầu đa dạng của khách, tăng trải nghiệm và tăng doanh thu ngoài tiền phòng", "B": "Để giảm số lượng nhân viên", "C": "Để thay thế dịch vụ lưu trú", "D": "Vì pháp luật bắt buộc mọi khách sạn phải có"}, "correctLetter": "A", "correctText": "Để đáp ứng nhu cầu đa dạng của khách, tăng trải nghiệm và tăng doanh thu ngoài tiền phòng"}, {"id": 109, "chapter": 2, "question": "Theo quy mô, khách sạn có 50–150 phòng được xếp loại gì?", "options": {"A": "Nhỏ", "B": "Lớn", "C": "Trung bình", "D": "Rất lớn"}, "correctLetter": "C", "correctText": "Trung bình"}, {"id": 110, "chapter": 2, "question": "Chỉ tiêu “công suất phòng” phản ánh điều gì?", "options": {"A": "Cảm nhận của khách", "B": "Giá phòng bình quân", "C": "Mức khai thác phòng", "D": "Hiệu quả doanh thu trên mỗi phòng có thể bán"}, "correctLetter": "C", "correctText": "Mức khai thác phòng"}, {"id": 111, "chapter": 2, "question": "Marriott International, Accor, IHG, Hilton là ví dụ của loại hình nào?", "options": {"A": "Khách sạn tư nhân quy mô nhỏ", "B": "Khách sạn boutique độc lập", "C": "Khách sạn nhà nước", "D": "Tập đoàn khách sạn quốc tế (International Hotel Group)"}, "correctLetter": "D", "correctText": "Tập đoàn khách sạn quốc tế (International Hotel Group)"}, {"id": 112, "chapter": 2, "question": "Theo quyền sở hữu, giáo trình phân loại khách sạn thành những loại nào?", "options": {"A": "Nhỏ, trung bình, lớn, rất lớn", "B": "Công vụ, nghỉ dưỡng, MICE, dài hạn", "C": "Thành phố, sân bay, biển, núi, ven đường", "D": "Tư nhân, nhà nước, liên doanh, thuộc tập đoàn quốc tế, nhượng quyền thương hiệu"}, "correctLetter": "D", "correctText": "Tư nhân, nhà nước, liên doanh, thuộc tập đoàn quốc tế, nhượng quyền thương hiệu"}, {"id": 113, "chapter": 2, "question": "Khách dài hạn (Long-stay Guest) thường có yêu cầu gì về phòng?", "options": {"A": "Phòng nhỏ, chỉ cần giường ngủ", "B": "Đầy đủ tiện nghi như ngôi nhà: bếp ăn, máy giặt, tủ lạnh lớn, khu tiếp khách", "C": "Phòng tập thể giường tầng", "D": "Phòng cho thuê theo giờ gần sân bay"}, "correctLetter": "B", "correctText": "Đầy đủ tiện nghi như ngôi nhà: bếp ăn, máy giặt, tủ lạnh lớn, khu tiếp khách"}, {"id": 114, "chapter": 2, "question": "Tại Việt Nam, khách sạn thường được xếp hạng như thế nào?", "options": {"A": "Từ 1 kim cương đến 3 kim cương", "B": "Từ hạng A đến hạng E", "C": "Từ 1 sao đến 5 sao", "D": "Từ cấp 1 đến cấp 10"}, "correctLetter": "C", "correctText": "Từ 1 sao đến 5 sao"}, {"id": 115, "chapter": 2, "question": "Một nhà đầu tư muốn xây khách sạn phục vụ khách quá cảnh và phi hành đoàn. Tổ hợp đặc điểm thiết kế nào phù hợp nhất?", "options": {"A": "Ven quốc lộ, bãi đỗ xe trước cửa, giá bình dân", "B": "Ven biển, hồ bơi vô cực, nhà hàng hải sản", "C": "Vị trí sát sân bay, cách âm tốt, cho thuê phòng theo giờ, xe đưa đón 24/7", "D": "Vùng núi, lò sưởi, view thung lũng"}, "correctLetter": "C", "correctText": "Vị trí sát sân bay, cách âm tốt, cho thuê phòng theo giờ, xe đưa đón 24/7"}, {"id": 116, "chapter": 2, "question": "Khách sạn nghỉ dưỡng (Resort Hotel) có đặc điểm nổi bật nào?", "options": {"A": "Cho thuê phòng theo giờ cho khách quá cảnh", "B": "Phòng tập thể giường tầng, giá rẻ", "C": "Nằm sát đường cao tốc, phục vụ khách nghỉ chân", "D": "Quy mô rộng, mật độ xây dựng thấp, tích hợp tiện ích giải trí cao cấp"}, "correctLetter": "D", "correctText": "Quy mô rộng, mật độ xây dựng thấp, tích hợp tiện ích giải trí cao cấp"}, {"id": 117, "chapter": 2, "question": "Đặc điểm nào phân biệt khách sạn 5 sao với khách sạn 4 sao theo giáo trình?", "options": {"A": "Quy mô nhỏ, dịch vụ cơ bản", "B": "Quản trị theo tiêu chuẩn quốc tế và chú trọng cá nhân hóa trải nghiệm khách hàng", "C": "Có hồ bơi, phòng gym", "D": "Có nhà hàng và phòng hội nghị nhỏ"}, "correctLetter": "B", "correctText": "Quản trị theo tiêu chuẩn quốc tế và chú trọng cá nhân hóa trải nghiệm khách hàng"}, {"id": 118, "chapter": 2, "question": "Vì sao khách MICE có mức chi tiêu trung bình rất cao?", "options": {"A": "Vì sử dụng phòng hội nghị lớn, tiệc Gala Dinner, âm thanh ánh sáng và tour phụ trợ", "B": "Vì tự chi trả bằng tiền cá nhân", "C": "Vì luôn ở phòng Suite một mình", "D": "Vì lưu trú dài hạn nhiều tháng"}, "correctLetter": "A", "correctText": "Vì sử dụng phòng hội nghị lớn, tiệc Gala Dinner, âm thanh ánh sáng và tour phụ trợ"}, {"id": 119, "chapter": 2, "question": "Theo Chương 2, khối Buồng phòng (Housekeeping) gồm những bộ phận nào?", "options": {"A": "Nhà hàng, bar, bếp, Room Service", "B": "Nhân sự, kế toán, kỹ thuật, an ninh", "C": "Lễ tân, đặt phòng, thu ngân, Concierge", "D": "Buồng khách, khu vực công cộng, giặt là, kho vải"}, "correctLetter": "D", "correctText": "Buồng khách, khu vực công cộng, giặt là, kho vải"}, {"id": 120, "chapter": 2, "question": "Căn hộ hoàn thiện nội thất, có bếp, máy giặt, tủ lạnh, bao gồm dọn dẹp, bảo vệ, giặt ủi trong tiền thuê là:", "options": {"A": "Serviced Apartment (Căn hộ dịch vụ)", "B": "Boutique Hotel", "C": "Motel", "D": "Hostel"}, "correctLetter": "A", "correctText": "Serviced Apartment (Căn hộ dịch vụ)"}, {"id": 121, "chapter": 2, "question": "Theo giáo trình, khách sạn thường phục vụ như thế nào về thời gian?", "options": {"A": "24 giờ mỗi ngày, 365 ngày trong năm", "B": "12 giờ mỗi ngày, nghỉ ngày lễ", "C": "Chỉ vào mùa du lịch cao điểm", "D": "8 giờ mỗi ngày, trừ Chủ nhật"}, "correctLetter": "A", "correctText": "24 giờ mỗi ngày, 365 ngày trong năm"}, {"id": 122, "chapter": 2, "question": "Theo giáo trình, nhóm dịch vụ nào thuộc chức năng ăn uống của khách sạn?", "options": {"A": "Spa, hồ bơi, Kids Club, giặt là", "B": "Phòng nghỉ, biệt thự, căn hộ dịch vụ", "C": "Nhà hàng, quầy bar, tiệc cưới, hội nghị, Room Service", "D": "Đưa đón sân bay, đặt tour, cho thuê xe"}, "correctLetter": "C", "correctText": "Nhà hàng, quầy bar, tiệc cưới, hội nghị, Room Service"}, {"id": 123, "chapter": 2, "question": "Boutique Hotel thường có quy mô như thế nào?", "options": {"A": "Chỉ 1 đến 3 phòng", "B": "Từ 300 đến 500 phòng", "C": "Từ 10 đến dưới 100 phòng", "D": "Trên 1.000 phòng"}, "correctLetter": "C", "correctText": "Từ 10 đến dưới 100 phòng"}, {"id": 124, "chapter": 2, "question": "Đặc điểm nào sau đây là đặc điểm của kinh doanh khách sạn theo giáo trình?", "options": {"A": "Đòi hỏi vốn đầu tư lớn", "B": "Có thể lưu kho sản phẩm", "C": "Ít phụ thuộc vào con người", "D": "Chỉ hoạt động theo giờ hành chính"}, "correctLetter": "A", "correctText": "Đòi hỏi vốn đầu tư lớn"}, {"id": 125, "chapter": 2, "question": "Vốn đầu tư khách sạn cần chi phí lớn cho những hạng mục nào?", "options": {"A": "Thuế, phí, lệ phí hành chính", "B": "Xây dựng, trang thiết bị, nội thất, công nghệ, cảnh quan, hệ thống kỹ thuật", "C": "Lương nhân viên, thưởng Tết, phúc lợi", "D": "Quảng cáo, tiếp thị, khuyến mãi, quà tặng"}, "correctLetter": "B", "correctText": "Xây dựng, trang thiết bị, nội thất, công nghệ, cảnh quan, hệ thống kỹ thuật"}, {"id": 126, "chapter": 2, "question": "Theo mục tiêu Chương 2, kỹ năng nào người học cần đạt được?", "options": {"A": "Pha chế cocktail", "B": "Xây dựng sơ đồ tổ chức khách sạn và thuyết trình về mô hình hoạt động", "C": "Lập kế hoạch tour outbound", "D": "Sửa chữa hệ thống điều hòa"}, "correctLetter": "B", "correctText": "Xây dựng sơ đồ tổ chức khách sạn và thuyết trình về mô hình hoạt động"}, {"id": 127, "chapter": 2, "question": "Trong cơ cấu tổ chức khách sạn, Tổng Giám đốc (General Manager) thuộc khối nào?", "options": {"A": "Khối Tiền sảnh", "B": "Khối Hỗ trợ", "C": "Khối Điều hành", "D": "Khối Kinh doanh"}, "correctLetter": "C", "correctText": "Khối Điều hành"}, {"id": 128, "chapter": 2, "question": "Khách sạn có 220 phòng được xếp loại quy mô nào theo giáo trình?", "options": {"A": "Lớn", "B": "Rất lớn", "C": "Trung bình", "D": "Nhỏ"}, "correctLetter": "A", "correctText": "Lớn"}, {"id": 129, "chapter": 2, "question": "Đặc điểm nổi bật của Boutique Hotel là gì?", "options": {"A": "Quy mô rất lớn, nhiều ballroom", "B": "Phòng tập thể giường tầng giá rẻ", "C": "Bãi đỗ xe trước cửa phòng", "D": "Phong cách thiết kế nghệ thuật, cá tính riêng; không gian ấm cúng, dịch vụ cá nhân hóa"}, "correctLetter": "D", "correctText": "Phong cách thiết kế nghệ thuật, cá tính riêng; không gian ấm cúng, dịch vụ cá nhân hóa"}, {"id": 130, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc Motel?", "options": {"A": "Nằm trong khuôn viên sân bay, cách âm cao", "B": "Quy mô rộng, có sân golf, spa và hồ bơi lớn", "C": "Tích hợp phòng họp, trung tâm hội nghị lớn", "D": "Thiết kế đơn giản, bãi đỗ xe trước cửa phòng, chi phí bình dân, thủ tục nhanh"}, "correctLetter": "D", "correctText": "Thiết kế đơn giản, bãi đỗ xe trước cửa phòng, chi phí bình dân, thủ tục nhanh"}, {"id": 131, "chapter": 2, "question": "Theo giáo trình, khách dài hạn (Long-stay Guest) thường lưu trú liên tục từ bao lâu?", "options": {"A": "Chỉ vài giờ", "B": "Từ 14 ngày, vài tháng hoặc cả năm", "C": "Từ 1 đến 3 ngày", "D": "Từ 4 đến 7 ngày"}, "correctLetter": "B", "correctText": "Từ 14 ngày, vài tháng hoặc cả năm"}, {"id": 132, "chapter": 2, "question": "Chức năng nào sau đây là chức năng chính của khách sạn?", "options": {"A": "Đào tạo đại học", "B": "Cung cấp dịch vụ lưu trú", "C": "Vận tải hàng hóa", "D": "Sản xuất hàng tiêu dùng"}, "correctLetter": "B", "correctText": "Cung cấp dịch vụ lưu trú"}, {"id": 133, "chapter": 2, "question": "Khách đi du lịch kết hợp công việc, thương thảo hợp đồng, kiểm tra thị trường được gọi là:", "options": {"A": "Khách công vụ (Corporate/Business Traveler)", "B": "Khách dài hạn (Long-stay Guest)", "C": "Khách nội địa (Domestic Guest)", "D": "Khách nghỉ dưỡng (Leisure Traveler)"}, "correctLetter": "A", "correctText": "Khách công vụ (Corporate/Business Traveler)"}, {"id": 134, "chapter": 2, "question": "Trong khách sạn liên doanh giai đoạn mở cửa, phía Việt Nam thường góp vốn bằng gì?", "options": {"A": "Thương hiệu quốc tế", "B": "Quyền sử dụng đất/mặt bằng", "C": "Tiền mặt và công nghệ", "D": "Hệ thống đặt phòng toàn cầu"}, "correctLetter": "B", "correctText": "Quyền sử dụng đất/mặt bằng"}, {"id": 135, "chapter": 2, "question": "Trong cơ cấu khối Tiền sảnh ở Chương 2, bộ phận nào chịu trách nhiệm thu tiền và thanh toán cho khách?", "options": {"A": "Quan hệ khách hàng", "B": "Bellman", "C": "Thu ngân", "D": "Concierge"}, "correctLetter": "C", "correctText": "Thu ngân"}, {"id": 136, "chapter": 2, "question": "Business Hotel có đặc điểm nào?", "options": {"A": "Diện tích rộng ven biển, nhiều tiện ích giải trí", "B": "Lều safari giữa thiên nhiên", "C": "Ở trung tâm tài chính/thương mại, internet tốc độ cao, bàn làm việc rộng, Business Center", "D": "Phòng tập thể, dùng chung nhà vệ sinh"}, "correctLetter": "C", "correctText": "Ở trung tâm tài chính/thương mại, internet tốc độ cao, bàn làm việc rộng, Business Center"}, {"id": 137, "chapter": 2, "question": "Sapa, Đà Lạt, Tam Đảo là những nơi phù hợp với loại khách sạn nào theo vị trí?", "options": {"A": "Khách sạn ven đường (Motel)", "B": "Khách sạn biển (Beach Hotel)", "C": "Khách sạn núi (Mountain Hotel)", "D": "Khách sạn sân bay (Airport Hotel)"}, "correctLetter": "C", "correctText": "Khách sạn núi (Mountain Hotel)"}, {"id": 138, "chapter": 2, "question": "Room Service thuộc nhóm chức năng nào của khách sạn?", "options": {"A": "Cung cấp dịch vụ bổ sung", "B": "Cung cấp dịch vụ kỹ thuật", "C": "Cung cấp dịch vụ lưu trú", "D": "Cung cấp dịch vụ ăn uống"}, "correctLetter": "D", "correctText": "Cung cấp dịch vụ ăn uống"}, {"id": 139, "chapter": 2, "question": "Concierge và Bellman thuộc khối nào trong cơ cấu tổ chức khách sạn?", "options": {"A": "Khối Hỗ trợ", "B": "Khối Buồng phòng (Housekeeping)", "C": "Khối Tiền sảnh (Front Office)", "D": "Khối Ẩm thực (Food & Beverage)"}, "correctLetter": "C", "correctText": "Khối Tiền sảnh (Front Office)"}, {"id": 140, "chapter": 2, "question": "Khách nội địa có lợi thế nào so với khách quốc tế?", "options": {"A": "Mang lại nhiều ngoại tệ hơn", "B": "Luôn lưu trú dài hơn khách quốc tế", "C": "Luôn chi tiêu cao hơn khách quốc tế", "D": "Không chịu rào cản về thị thực, hộ chiếu hay khác biệt ngôn ngữ"}, "correctLetter": "D", "correctText": "Không chịu rào cản về thị thực, hộ chiếu hay khác biệt ngôn ngữ"}, {"id": 141, "chapter": 2, "question": "Nhóm 10 người bạn muốn không gian riêng tư, có hồ bơi riêng, bếp và nhiều phòng ngủ. Loại hình lưu trú phù hợp nhất là:", "options": {"A": "Airport Hotel", "B": "Hostel", "C": "Business Hotel", "D": "Villa (Biệt thự du lịch)"}, "correctLetter": "D", "correctText": "Villa (Biệt thự du lịch)"}, {"id": 142, "chapter": 2, "question": "Theo quy mô, khách sạn rất lớn có số phòng như thế nào?", "options": {"A": "50–150 phòng", "B": "Trên 300 phòng", "C": "Dưới 50 phòng", "D": "150–300 phòng"}, "correctLetter": "B", "correctText": "Trên 300 phòng"}, {"id": 143, "chapter": 2, "question": "Điểm khác nhau giữa ADR và RevPAR là gì?", "options": {"A": "Hai chỉ tiêu có công thức hoàn toàn giống nhau", "B": "ADR chia doanh thu phòng cho số phòng bán; RevPAR chia cho số phòng có thể bán", "C": "ADR đo công suất; RevPAR đo giá phòng", "D": "ADR chia cho số phòng có thể bán; RevPAR chia cho số phòng bán"}, "correctLetter": "B", "correctText": "ADR chia doanh thu phòng cho số phòng bán; RevPAR chia cho số phòng có thể bán"}, {"id": 144, "chapter": 2, "question": "Đối tượng phục vụ chính của khách sạn thành phố (City Hotel) là:", "options": {"A": "Khách công tác, khách tham gia hội thảo, thương gia và du khách tham quan đô thị", "B": "Hành khách quá cảnh và phi hành đoàn", "C": "Tài xế đường dài và khách phượt", "D": "Khách trekking, trượt tuyết"}, "correctLetter": "A", "correctText": "Khách công tác, khách tham gia hội thảo, thương gia và du khách tham quan đô thị"}, {"id": 145, "chapter": 2, "question": "Hostel là loại hình lưu trú phổ biến với đối tượng nào?", "options": {"A": "Phi hành đoàn", "B": "Đoàn khách MICE", "C": "Du lịch bụi (Backpacker) hoặc sinh viên", "D": "Doanh nhân cấp cao"}, "correctLetter": "C", "correctText": "Du lịch bụi (Backpacker) hoặc sinh viên"}, {"id": 146, "chapter": 2, "question": "Một đoàn 60 khách đến nhận phòng nhưng 10 phòng chưa dọn xong và điều hòa 2 phòng bị hỏng. Thứ tự phối hợp hợp lý nhất là:", "options": {"A": "Cho đoàn lên phòng chưa dọn rồi dọn sau", "B": "Lễ tân thông báo Buồng phòng ưu tiên 10 phòng, báo Kỹ thuật sửa điều hòa, mời đoàn dùng nước tại sảnh và gửi hành lý, cập nhật tình trạng phòng để bố trí dần", "C": "Chờ đến khi tất cả phòng xong mới thông báo cho đoàn", "D": "Đề nghị đoàn chuyển sang khách sạn khác"}, "correctLetter": "B", "correctText": "Lễ tân thông báo Buồng phòng ưu tiên 10 phòng, báo Kỹ thuật sửa điều hòa, mời đoàn dùng nước tại sảnh và gửi hành lý, cập nhật tình trạng phòng để bố trí dần"}, {"id": 147, "chapter": 2, "question": "Khách công vụ (Corporate Traveler) có yêu cầu nổi bật nào?", "options": {"A": "Bếp ăn, máy giặt, tủ lạnh lớn như ở nhà", "B": "Giá rẻ, phòng tập thể giường tầng", "C": "Không gian yên tĩnh xa đô thị, nhiều hoạt động giải trí", "D": "Vị trí gần trung tâm/đối tác, internet tốc độ cao, thủ tục nhanh, có bàn làm việc"}, "correctLetter": "D", "correctText": "Vị trí gần trung tâm/đối tác, internet tốc độ cao, thủ tục nhanh, có bàn làm việc"}, {"id": 148, "chapter": 2, "question": "Đặc điểm “khách hàng thường lưu lại toàn bộ thời gian trong khuôn viên” gắn với loại hình lưu trú nào?", "options": {"A": "Resort (Khu nghỉ dưỡng)", "B": "Business Hotel", "C": "Motel", "D": "Airport Hotel"}, "correctLetter": "A", "correctText": "Resort (Khu nghỉ dưỡng)"}, {"id": 149, "chapter": 2, "question": "Mục đích chính của du khách khi chọn homestay là gì?", "options": {"A": "Tham dự hội nghị quy mô lớn", "B": "Chờ chuyến bay quá cảnh", "C": "Trải nghiệm chân thực văn hóa, phong tục và đời sống bản địa cùng gia đình chủ nhà", "D": "Nghỉ chân ngắn hạn bên quốc lộ"}, "correctLetter": "C", "correctText": "Trải nghiệm chân thực văn hóa, phong tục và đời sống bản địa cùng gia đình chủ nhà"}, {"id": 150, "chapter": 2, "question": "Loại hình lưu trú nào là ngôi nhà biệt lập, thường có sân vườn, hồ bơi riêng, phù hợp gia đình hoặc nhóm bạn?", "options": {"A": "Hostel", "B": "Motel", "C": "Serviced Apartment", "D": "Villa (Biệt thự du lịch)"}, "correctLetter": "D", "correctText": "Villa (Biệt thự du lịch)"}, {"id": 151, "chapter": 2, "question": "Điểm khác biệt giữa khách sạn nhượng quyền và khách sạn thuộc tập đoàn quản lý trực tiếp là gì?", "options": {"A": "Khách sạn nhượng quyền không được dùng tên thương hiệu", "B": "Khách sạn nhượng quyền không phải tuân thủ tiêu chuẩn thương hiệu", "C": "Bên nhận quyền chuyển toàn bộ quyền sở hữu cho tập đoàn", "D": "Bên nhận quyền vẫn tự quản lý, điều hành hằng ngày và trả phí nhượng quyền định kỳ"}, "correctLetter": "D", "correctText": "Bên nhận quyền vẫn tự quản lý, điều hành hằng ngày và trả phí nhượng quyền định kỳ"}, {"id": 152, "chapter": 2, "question": "Glamping khác cắm trại thông thường ở điểm nào?", "options": {"A": "Chỉ dành cho khách công vụ", "B": "Khách vẫn hòa mình vào thiên nhiên nhưng có đầy đủ tiện nghi cao cấp như giường nệm, điều hòa, nhà vệ sinh khép kín", "C": "Không có điện nước", "D": "Khách phải tự mang lều và nấu ăn"}, "correctLetter": "B", "correctText": "Khách vẫn hòa mình vào thiên nhiên nhưng có đầy đủ tiện nghi cao cấp như giường nệm, điều hòa, nhà vệ sinh khép kín"}, {"id": 153, "chapter": 2, "question": "Vì sao khách nội địa được xem là thị trường nòng cốt của khách sạn trong nước?", "options": {"A": "Mang tính ổn định, duy trì doanh thu thường xuyên, nhất là khi khách quốc tế vào mùa thấp điểm", "B": "Vì khách nội địa luôn lưu trú dài hạn", "C": "Vì khách nội địa chi tiêu cao nhất", "D": "Vì khách nội địa chỉ đi vào mùa cao điểm"}, "correctLetter": "A", "correctText": "Mang tính ổn định, duy trì doanh thu thường xuyên, nhất là khi khách quốc tế vào mùa thấp điểm"}, {"id": 154, "chapter": 2, "question": "Vì sao khách sạn cần tổ chức nhân sự theo ca và quy trình vận hành chặt chẽ?", "options": {"A": "Vì khách sạn cần vốn đầu tư lớn", "B": "Vì khách sạn hoạt động liên tục 24 giờ/ngày, 365 ngày/năm", "C": "Vì khách sạn chỉ phục vụ khách quốc tế", "D": "Vì dịch vụ khách sạn có thể lưu kho"}, "correctLetter": "B", "correctText": "Vì khách sạn hoạt động liên tục 24 giờ/ngày, 365 ngày/năm"}, {"id": 155, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc khách quốc tế (International Guest)?", "options": {"A": "Mang lại ngoại tệ, thời gian lưu trú trung bình dài hơn, đa dạng ngôn ngữ và văn hóa", "B": "Luôn đi theo đoàn lớn do doanh nghiệp chi trả", "C": "Không cần thị thực, cùng ngôn ngữ với nhân viên", "D": "Là thị trường nòng cốt trong mùa thấp điểm của khách quốc tế"}, "correctLetter": "A", "correctText": "Mang lại ngoại tệ, thời gian lưu trú trung bình dài hơn, đa dạng ngôn ngữ và văn hóa"}, {"id": 156, "chapter": 2, "question": "Bài tập 2 Chương 2 yêu cầu xây dựng sơ đồ tổ chức cho resort bao nhiêu phòng có khu villa và trung tâm hội nghị?", "options": {"A": "500 phòng", "B": "120 phòng", "C": "250 phòng", "D": "80 phòng"}, "correctLetter": "C", "correctText": "250 phòng"}, {"id": 157, "chapter": 2, "question": "Đoàn MICE 300 khách đặt 3 ngày hội nghị kèm Gala Dinner. Nhận định nào đúng nhất về loại khách sạn và bộ phận phối hợp?", "options": {"A": "Phù hợp Homestay; chỉ cần chủ nhà phục vụ", "B": "Phù hợp Convention Hotel; Kinh doanh, Tiền sảnh, Buồng phòng, Ẩm thực, Kỹ thuật, Kế toán cần phối hợp", "C": "Phù hợp Hostel; chỉ cần Lễ tân phục vụ", "D": "Phù hợp Motel; chỉ cần Bảo vệ"}, "correctLetter": "B", "correctText": "Phù hợp Convention Hotel; Kinh doanh, Tiền sảnh, Buồng phòng, Ẩm thực, Kỹ thuật, Kế toán cần phối hợp"}, {"id": 158, "chapter": 2, "question": "Trong tình huống Bài tập 3 Chương 2, vấn đề phát sinh khi khách sạn đạt công suất 100% là gì?", "options": {"A": "Nhà hàng hết nguyên liệu", "B": "Hệ thống điện bị mất", "C": "Khách sạn thiếu phòng hội nghị", "D": "Lễ tân quá tải, thời gian chờ nhận phòng kéo dài, nhiều phản ánh tiêu cực"}, "correctLetter": "D", "correctText": "Lễ tân quá tải, thời gian chờ nhận phòng kéo dài, nhiều phản ánh tiêu cực"}, {"id": 159, "chapter": 2, "question": "Theo giáo trình, các chỉ tiêu cơ bản của khách sạn gồm những gì?", "options": {"A": "Average Check, Seat Occupancy, Void, Discount", "B": "Công suất phòng, ADR, RevPAR, No-show, điểm hài lòng", "C": "Food Cost %, Labor Cost %, Table Turnover, RevPASH", "D": "GDP, CPI, lãi suất, tỷ giá"}, "correctLetter": "B", "correctText": "Công suất phòng, ADR, RevPAR, No-show, điểm hài lòng"}, {"id": 160, "chapter": 2, "question": "Nội dung nào sau đây là nhiệm vụ của khách sạn theo giáo trình?", "options": {"A": "Quản lý giao thông đô thị", "B": "Cấp thị thực cho khách quốc tế", "C": "Phát triển thương hiệu", "D": "Sản xuất nguyên liệu thực phẩm"}, "correctLetter": "C", "correctText": "Phát triển thương hiệu"}, {"id": 161, "chapter": 2, "question": "Khách sạn 250 phòng muốn đạt công suất 88% trong đêm. Hiện đã bán 200 phòng. Cần bán thêm bao nhiêu phòng?", "options": {"A": "22 phòng", "B": "30 phòng", "C": "20 phòng", "D": "50 phòng"}, "correctLetter": "C", "correctText": "20 phòng"}, {"id": 162, "chapter": 2, "question": "Theo mục tiêu Chương 2, thái độ nào người học cần hình thành?", "options": {"A": "Có ý thức giữ gìn hình ảnh doanh nghiệp và sẵn sàng thích ứng công nghệ mới", "B": "Phản đối việc áp dụng công nghệ", "C": "Hạn chế tiếp xúc với khách hàng", "D": "Chỉ tập trung vào lợi nhuận cá nhân"}, "correctLetter": "A", "correctText": "Có ý thức giữ gìn hình ảnh doanh nghiệp và sẵn sàng thích ứng công nghệ mới"}, {"id": 163, "chapter": 2, "question": "Nhận định “cơ sở vật chất hiện đại không thể thay thế hoàn toàn thái độ, kỹ năng và sự chuyên nghiệp của nhân viên” thể hiện đặc điểm nào?", "options": {"A": "Kinh doanh khách sạn đòi hỏi vốn đầu tư lớn", "B": "Kinh doanh khách sạn hoạt động liên tục", "C": "Kinh doanh khách sạn phụ thuộc nhiều vào con người", "D": "Kinh doanh khách sạn không thể lưu kho"}, "correctLetter": "C", "correctText": "Kinh doanh khách sạn phụ thuộc nhiều vào con người"}, {"id": 164, "chapter": 2, "question": "Khách sạn hoạt động theo nguyên tắc kinh doanh dịch vụ, lấy điều gì làm trung tâm?", "options": {"A": "Lợi nhuận ngắn hạn", "B": "Quy mô xây dựng", "C": "Sự hài lòng của khách hàng", "D": "Số lượng nhân viên"}, "correctLetter": "C", "correctText": "Sự hài lòng của khách hàng"}, {"id": 165, "chapter": 2, "question": "Khách sạn 100 phòng nhận 100 đặt phòng cho đêm lễ; lịch sử cho thấy tỷ lệ No-show khoảng 5%. Nếu không có chính sách phù hợp, ước tính số phòng có thể bị trống là:", "options": {"A": "Khoảng 50 phòng", "B": "Khoảng 10 phòng", "C": "Khoảng 5 phòng", "D": "Không có phòng nào"}, "correctLetter": "C", "correctText": "Khoảng 5 phòng"}, {"id": 166, "chapter": 2, "question": "Khách sạn được thành lập dựa trên hợp tác góp vốn giữa doanh nghiệp trong nước và đối tác nước ngoài là:", "options": {"A": "Khách sạn nhượng quyền (Franchise Hotel)", "B": "Khách sạn nhà nước (State-owned Hotel)", "C": "Khách sạn tư nhân (Private Hotel)", "D": "Khách sạn liên doanh (Joint Venture Hotel)"}, "correctLetter": "D", "correctText": "Khách sạn liên doanh (Joint Venture Hotel)"}, {"id": 167, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc khách MICE?", "options": {"A": "Đi theo đoàn số lượng lớn, lịch trình được lên kế hoạch chặt chẽ", "B": "Tự chi trả toàn bộ bằng tiền cá nhân", "C": "Đi một mình, kế hoạch ngẫu hứng", "D": "Lưu trú liên tục nhiều tháng"}, "correctLetter": "A", "correctText": "Đi theo đoàn số lượng lớn, lịch trình được lên kế hoạch chặt chẽ"}, {"id": 168, "chapter": 2, "question": "Bài tập 1 Chương 2 (phân tích mô hình khách sạn) yêu cầu người học thực hiện nội dung nào?", "options": {"A": "Đóng vai xử lý sự cố phòng", "B": "Lập báo cáo tài chính năm", "C": "Giới thiệu tổng quan, xác định loại hình lưu trú, phân tích cơ cấu tổ chức, đánh giá ưu – hạn chế, đề xuất giải pháp", "D": "Thiết kế menu và tính Food Cost"}, "correctLetter": "C", "correctText": "Giới thiệu tổng quan, xác định loại hình lưu trú, phân tích cơ cấu tổ chức, đánh giá ưu – hạn chế, đề xuất giải pháp"}, {"id": 169, "chapter": 2, "question": "Tiệc (Banquet) và Room Service thuộc khối nào trong khách sạn?", "options": {"A": "Khối Buồng phòng", "B": "Khối Tiền sảnh", "C": "Khối Ẩm thực (Food & Beverage)", "D": "Khối Hỗ trợ"}, "correctLetter": "C", "correctText": "Khối Ẩm thực (Food & Beverage)"}, {"id": 170, "chapter": 2, "question": "Ứng dụng AI nào giúp khách sạn tối ưu giá phòng theo giáo trình?", "options": {"A": "Khóa phòng thông minh", "B": "Chứng nhận khách sạn xanh", "C": "Giảm nhựa dùng một lần", "D": "Dự báo nhu cầu và tối ưu giá phòng"}, "correctLetter": "D", "correctText": "Dự báo nhu cầu và tối ưu giá phòng"}, {"id": 171, "chapter": 2, "question": "Một doanh nhân cần khách sạn gần trung tâm tài chính, internet tốc độ cao, phòng họp nhỏ và giặt ủi nhanh. Loại hình phù hợp nhất là:", "options": {"A": "Homestay", "B": "Business Hotel", "C": "Resort", "D": "Glamping"}, "correctLetter": "B", "correctText": "Business Hotel"}, {"id": 172, "chapter": 2, "question": "Tiêu chí xếp hạng sao khách sạn tại Việt Nam gồm những gì?", "options": {"A": "Chỉ dựa vào số phòng", "B": "Chỉ dựa vào giá phòng", "C": "Cơ sở vật chất, trang thiết bị, chất lượng dịch vụ, trình độ nhân viên, khả năng đáp ứng nhu cầu khách", "D": "Chỉ dựa vào vị trí của khách sạn"}, "correctLetter": "C", "correctText": "Cơ sở vật chất, trang thiết bị, chất lượng dịch vụ, trình độ nhân viên, khả năng đáp ứng nhu cầu khách"}, {"id": 173, "chapter": 2, "question": "Yếu tố nào được giáo trình xác định là yếu tố quyết định chất lượng dịch vụ khách sạn?", "options": {"A": "Kiến trúc tòa nhà", "B": "Con người", "C": "Vị trí địa lý", "D": "Giá phòng"}, "correctLetter": "B", "correctText": "Con người"}, {"id": 174, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc khách nghỉ dưỡng (Leisure Traveler)?", "options": {"A": "Chi tiêu bằng ngân sách công ty", "B": "Tự chi trả bằng chi phí cá nhân, đặt nặng trải nghiệm và cảnh quan", "C": "Ít phụ thuộc vào yếu tố mùa vụ", "D": "Cần internet tốc độ cao và bàn làm việc"}, "correctLetter": "B", "correctText": "Tự chi trả bằng chi phí cá nhân, đặt nặng trải nghiệm và cảnh quan"}, {"id": 175, "chapter": 2, "question": "Lợi ích khách hàng nhận được khi lưu trú tại khách sạn thuộc tập đoàn quốc tế là:", "options": {"A": "Hưởng chương trình thành viên thân thiết (Loyalty Program) toàn cầu và tiêu chuẩn chất lượng đồng nhất", "B": "Không cần đặt phòng trước", "C": "Giá phòng luôn rẻ nhất thị trường", "D": "Được tự do thay đổi quy trình phục vụ"}, "correctLetter": "A", "correctText": "Hưởng chương trình thành viên thân thiết (Loyalty Program) toàn cầu và tiêu chuẩn chất lượng đồng nhất"}, {"id": 176, "chapter": 2, "question": "Vì sao khách công vụ ít phụ thuộc vào mùa vụ du lịch?", "options": {"A": "Vì khách công vụ luôn lưu trú nhiều tháng", "B": "Vì chuyến đi gắn với công việc của cơ quan/doanh nghiệp chứ không phụ thuộc mùa du lịch", "C": "Vì khách công vụ chỉ đi vào mùa hè", "D": "Vì khách công vụ tự chi trả chi phí"}, "correctLetter": "B", "correctText": "Vì chuyến đi gắn với công việc của cơ quan/doanh nghiệp chứ không phụ thuộc mùa du lịch"}, {"id": 177, "chapter": 2, "question": "Dịch vụ nào sau đây thuộc nhóm dịch vụ bổ sung của khách sạn?", "options": {"A": "Phòng nghỉ", "B": "Đưa đón sân bay", "C": "Biệt thự", "D": "Căn hộ dịch vụ"}, "correctLetter": "B", "correctText": "Đưa đón sân bay"}, {"id": 178, "chapter": 2, "question": "Khách sạn thành phố (City Hotel) tọa lạc ở đâu?", "options": {"A": "Dọc các quốc lộ, đường cao tốc", "B": "Trung tâm các thành phố lớn, gần trung tâm thương mại, hành chính, tài chính", "C": "Trong khuôn viên sân bay quốc tế", "D": "Vùng đồi núi, cao nguyên khí hậu mát mẻ"}, "correctLetter": "B", "correctText": "Trung tâm các thành phố lớn, gần trung tâm thương mại, hành chính, tài chính"}, {"id": 179, "chapter": 2, "question": "Theo giáo trình, khách sạn 3 sao có đặc điểm nào?", "options": {"A": "Trang thiết bị đầy đủ, có nhà hàng và phòng hội nghị nhỏ", "B": "Chỉ có dịch vụ cơ bản, ít tiện ích", "C": "Quản trị theo tiêu chuẩn quốc tế, cá nhân hóa trải nghiệm", "D": "Có hồ bơi, spa và quy trình chuyên nghiệp"}, "correctLetter": "A", "correctText": "Trang thiết bị đầy đủ, có nhà hàng và phòng hội nghị nhỏ"}, {"id": 180, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc khách sạn thuộc tập đoàn quốc tế?", "options": {"A": "Không có hệ thống bán hàng toàn cầu", "B": "Áp dụng nghiêm ngặt tiêu chuẩn, quy trình toàn cầu; thường ở phân khúc 4–5 sao, hệ thống phân phối rộng khắp", "C": "Quy mô vừa và nhỏ, chủ sở hữu tự quyết định toàn bộ", "D": "Phục vụ chủ yếu đoàn khách chính phủ, quản lý theo vốn nhà nước"}, "correctLetter": "B", "correctText": "Áp dụng nghiêm ngặt tiêu chuẩn, quy trình toàn cầu; thường ở phân khúc 4–5 sao, hệ thống phân phối rộng khắp"}, {"id": 181, "chapter": 2, "question": "RevPAR được tính theo công thức nào?", "options": {"A": "Doanh thu phòng / số phòng bán", "B": "Doanh thu phòng / phòng có thể bán", "C": "Phòng bán được / phòng có thể bán", "D": "Số khách lưu trú / số phòng"}, "correctLetter": "B", "correctText": "Doanh thu phòng / phòng có thể bán"}, {"id": 182, "chapter": 2, "question": "Vì sao khách sạn cần theo dõi tỷ lệ No-show?", "options": {"A": "Để điều chỉnh chính sách đặt phòng, đặt cọc và bán vượt hợp lý", "B": "Để tính tiền điện nước hằng tháng", "C": "Để tính lương cho nhân viên lễ tân", "D": "Để xác định số sao của khách sạn"}, "correctLetter": "A", "correctText": "Để điều chỉnh chính sách đặt phòng, đặt cọc và bán vượt hợp lý"}, {"id": 183, "chapter": 2, "question": "Trách nhiệm của chủ đầu tư khi vận hành khách sạn theo hình thức Franchise là:", "options": {"A": "Tuân thủ tiêu chuẩn thiết kế, chất lượng dịch vụ của bên nhượng quyền và trả Franchise Fee định kỳ", "B": "Chuyển toàn bộ nhân sự sang tập đoàn", "C": "Tự do thay đổi logo và quy trình theo ý muốn", "D": "Không cần trả phí sau khi ký hợp đồng"}, "correctLetter": "A", "correctText": "Tuân thủ tiêu chuẩn thiết kế, chất lượng dịch vụ của bên nhượng quyền và trả Franchise Fee định kỳ"}, {"id": 184, "chapter": 2, "question": "Trong tình huống Bài tập 3 Chương 2, khách sạn đạt công suất phòng bao nhiêu trong mùa cao điểm?", "options": {"A": "75%", "B": "100%", "C": "45%", "D": "90%"}, "correctLetter": "B", "correctText": "100%"}, {"id": 185, "chapter": 2, "question": "Một khách sạn tăng ADR từ 1.000.000 lên 1.200.000 đồng nhưng công suất giảm từ 80% xuống 60%. RevPAR thay đổi thế nào?", "options": {"A": "Tăng từ 720.000 lên 800.000 đồng", "B": "Không thay đổi", "C": "Giảm từ 800.000 xuống 720.000 đồng", "D": "Tăng từ 800.000 lên 960.000 đồng"}, "correctLetter": "C", "correctText": "Giảm từ 800.000 xuống 720.000 đồng"}, {"id": 186, "chapter": 2, "question": "Nhiệm vụ “đảm bảo an toàn” và “bảo vệ tài sản” của khách sạn được hiểu đúng nhất là:", "options": {"A": "Chỉ bảo vệ tài sản của chủ đầu tư", "B": "Chuyển toàn bộ trách nhiệm cho khách", "C": "Chỉ lắp đặt camera tại sảnh", "D": "Bảo đảm an toàn tính mạng, tài sản cho khách, nhân viên và tài sản của khách sạn"}, "correctLetter": "D", "correctText": "Bảo đảm an toàn tính mạng, tài sản cho khách, nhân viên và tài sản của khách sạn"}, {"id": 187, "chapter": 2, "question": "Bài tập 2 Chương 2 yêu cầu xây dựng sơ đồ tổ chức cho khách sạn 3 sao quy mô bao nhiêu phòng?", "options": {"A": "150 phòng", "B": "300 phòng", "C": "50 phòng", "D": "80 phòng"}, "correctLetter": "D", "correctText": "80 phòng"}, {"id": 188, "chapter": 2, "question": "Khách sạn muốn giảm thời gian chờ check-in và nâng cao trải nghiệm. Tổ hợp giải pháp công nghệ nào phù hợp nhất theo Chương 2?", "options": {"A": "Ghi sổ tay thủ công và tăng giá phòng", "B": "Bỏ quy trình kiểm tra giấy tờ khách", "C": "Check-in trực tuyến, khóa phòng thông minh, chatbot trả lời khách và AI dự báo lượng khách đến để bố trí nhân sự", "D": "Chỉ nhận thanh toán tiền mặt để nhanh hơn"}, "correctLetter": "C", "correctText": "Check-in trực tuyến, khóa phòng thông minh, chatbot trả lời khách và AI dự báo lượng khách đến để bố trí nhân sự"}, {"id": 189, "chapter": 2, "question": "Theo giáo trình, nhiệm vụ của khách sạn gồm những nội dung nào?", "options": {"A": "Quản lý hộ khẩu, cấp visa, kiểm soát xuất nhập cảnh", "B": "Phục vụ đúng tiêu chuẩn, đảm bảo an toàn, bảo vệ tài sản, vệ sinh, quản lý chất lượng, phát triển thương hiệu, đảm bảo lợi nhuận", "C": "Xây dựng đường giao thông, cấp điện nước cho khu dân cư", "D": "Sản xuất thực phẩm, chăn nuôi, trồng trọt"}, "correctLetter": "B", "correctText": "Phục vụ đúng tiêu chuẩn, đảm bảo an toàn, bảo vệ tài sản, vệ sinh, quản lý chất lượng, phát triển thương hiệu, đảm bảo lợi nhuận"}, {"id": 190, "chapter": 2, "question": "Đặc điểm nào sau đây thuộc khách sạn nhà nước?", "options": {"A": "Quy trình tài chính, nhân sự tuân thủ quy định về quản lý vốn nhà nước; nhiều nơi đang cổ phần hóa", "B": "Phải trả phí nhượng quyền định kỳ cho tập đoàn", "C": "Thuộc chuỗi toàn cầu có Loyalty Program", "D": "Do cá nhân tự đầu tư và tự quyết định toàn bộ"}, "correctLetter": "A", "correctText": "Quy trình tài chính, nhân sự tuân thủ quy định về quản lý vốn nhà nước; nhiều nơi đang cổ phần hóa"}, {"id": 191, "chapter": 2, "question": "Khách sạn có 45 phòng được xếp loại quy mô nào theo giáo trình?", "options": {"A": "Trung bình", "B": "Lớn", "C": "Nhỏ", "D": "Rất lớn"}, "correctLetter": "C", "correctText": "Nhỏ"}, {"id": 192, "chapter": 2, "question": "Khách dài hạn thường được áp dụng chính sách giá nào?", "options": {"A": "Giá cố định không thay đổi", "B": "Giá theo giờ", "C": "Giá ưu đãi dài hạn (Long-stay rate) giảm đáng kể so với giá niêm yết", "D": "Giá cao hơn giá niêm yết vì ở lâu"}, "correctLetter": "C", "correctText": "Giá ưu đãi dài hạn (Long-stay rate) giảm đáng kể so với giá niêm yết"}, {"id": 193, "chapter": 2, "question": "Ai là bên thường đứng ra thanh toán toàn bộ hoặc phần lớn chi phí cho khách MICE?", "options": {"A": "Hướng dẫn viên du lịch", "B": "Từng khách tự chi trả", "C": "Khách sạn tài trợ toàn bộ", "D": "Doanh nghiệp hoặc ban tổ chức sự kiện"}, "correctLetter": "D", "correctText": "Doanh nghiệp hoặc ban tổ chức sự kiện"}, {"id": 194, "chapter": 2, "question": "Khách sạn 200 phòng có công suất 75%. Số phòng bán được trong đêm là:", "options": {"A": "175 phòng", "B": "125 phòng", "C": "75 phòng", "D": "150 phòng"}, "correctLetter": "D", "correctText": "150 phòng"}, {"id": 195, "chapter": 2, "question": "Đặc điểm dịch vụ nổi bật của khách sạn sân bay là:", "options": {"A": "Có thể cho thuê phòng theo giờ, cách âm cao, xe đưa đón ra/vào nhà ga 24/7", "B": "Kiến trúc gỗ, đá, có lò sưởi", "C": "Thiết kế mở hướng biển, thể thao dưới nước", "D": "Bãi đỗ xe trước cửa phòng, chi phí bình dân"}, "correctLetter": "A", "correctText": "Có thể cho thuê phòng theo giờ, cách âm cao, xe đưa đón ra/vào nhà ga 24/7"}, {"id": 196, "chapter": 2, "question": "Theo giáo trình, khách sạn có những chức năng chính nào?", "options": {"A": "Cung cấp dịch vụ y tế, giáo dục và ngân hàng", "B": "Cung cấp dịch vụ vận tải, xây dựng và bất động sản", "C": "Cung cấp dịch vụ lữ hành, hàng không và bảo hiểm", "D": "Cung cấp dịch vụ lưu trú, dịch vụ ăn uống và dịch vụ bổ sung"}, "correctLetter": "D", "correctText": "Cung cấp dịch vụ lưu trú, dịch vụ ăn uống và dịch vụ bổ sung"}, {"id": 197, "chapter": 2, "question": "Trong mô hình nhượng quyền (Franchise Hotel), chủ sở hữu khách sạn trả phí để mua quyền gì?", "options": {"A": "Sở hữu toàn bộ tập đoàn khách sạn", "B": "Chuyển quyền sử dụng đất cho tập đoàn", "C": "Miễn thuế kinh doanh", "D": "Sử dụng tên tuổi, thương hiệu, hệ thống đặt phòng và quy trình vận hành của chuỗi"}, "correctLetter": "D", "correctText": "Sử dụng tên tuổi, thương hiệu, hệ thống đặt phòng và quy trình vận hành của chuỗi"}, {"id": 198, "chapter": 2, "question": "Khách sạn 1–2 sao có đặc điểm nào?", "options": {"A": "Quản trị theo tiêu chuẩn quốc tế", "B": "Quy mô nhỏ, dịch vụ cơ bản, ít tiện ích", "C": "Có hồ bơi, phòng gym, spa", "D": "Chú trọng cá nhân hóa trải nghiệm"}, "correctLetter": "B", "correctText": "Quy mô nhỏ, dịch vụ cơ bản, ít tiện ích"}, {"id": 199, "chapter": 2, "question": "Theo quy mô, khách sạn nhỏ có số phòng như thế nào?", "options": {"A": "Dưới 50 phòng", "B": "150–300 phòng", "C": "50–150 phòng", "D": "Trên 300 phòng"}, "correctLetter": "A", "correctText": "Dưới 50 phòng"}, {"id": 200, "chapter": 2, "question": "Khách sạn A: công suất 90%, ADR 800.000 đồng. Khách sạn B: công suất 70%, ADR 1.100.000 đồng. Nhận định nào đúng về RevPAR?", "options": {"A": "Không thể so sánh vì thiếu số phòng", "B": "B có RevPAR cao hơn A 50.000 đồng (770.000 so với 720.000 đồng)", "C": "Hai khách sạn có RevPAR bằng nhau", "D": "A có RevPAR cao hơn B vì công suất cao hơn"}, "correctLetter": "B", "correctText": "B có RevPAR cao hơn A 50.000 đồng (770.000 so với 720.000 đồng)"}, {"id": 201, "chapter": 2, "question": "Theo khái niệm trong giáo trình, đối tượng khách hàng của khách sạn gồm những ai?", "options": {"A": "Chỉ khách du lịch quốc tế", "B": "Khách du lịch, khách công tác và các đối tượng khách hàng khác", "C": "Chỉ người dân địa phương thuê nhà dài hạn", "D": "Chỉ đoàn khách của cơ quan nhà nước"}, "correctLetter": "B", "correctText": "Khách du lịch, khách công tác và các đối tượng khách hàng khác"}, {"id": 202, "chapter": 2, "question": "Ưu điểm và hạn chế của khách sạn tư nhân theo giáo trình là gì?", "options": {"A": "Thương hiệu toàn cầu mạnh nhưng thiếu linh hoạt", "B": "Không chịu sự quản lý của pháp luật", "C": "Luôn có quy mô trên 500 phòng", "D": "Linh hoạt về giá và quản lý, nhưng tiềm lực tài chính và thương hiệu thường hạn chế hơn chuỗi lớn"}, "correctLetter": "D", "correctText": "Linh hoạt về giá và quản lý, nhưng tiềm lực tài chính và thương hiệu thường hạn chế hơn chuỗi lớn"}, {"id": 203, "chapter": 2, "question": "Khách sạn biển (Beach Hotel) có đặc điểm thiết kế nổi bật nào?", "options": {"A": "Cách âm cao để tránh tiếng ồn máy bay", "B": "Thiết kế mở tối ưu tầm nhìn hướng biển (Ocean view)", "C": "Lò sưởi và kiến trúc gỗ, đá giữ ấm", "D": "Bãi đỗ xe ngay trước cửa phòng"}, "correctLetter": "B", "correctText": "Thiết kế mở tối ưu tầm nhìn hướng biển (Ocean view)"}, {"id": 204, "chapter": 2, "question": "Glamping là ghép của hai từ nào?", "options": {"A": "Glamour và Shopping", "B": "Glamorous và Camping", "C": "Glass và Parking", "D": "Global và Camping"}, "correctLetter": "B", "correctText": "Glamorous và Camping"}, {"id": 205, "chapter": 2, "question": "Theo Chương 2, AI hỗ trợ vận hành nội bộ khách sạn qua ứng dụng nào?", "options": {"A": "Thay thế hoàn toàn Tổng Giám đốc", "B": "Xây dựng công trình khách sạn", "C": "Hỗ trợ lập lịch nhân sự và quản lý vận hành", "D": "Thay thế bộ phận buồng phòng"}, "correctLetter": "C", "correctText": "Hỗ trợ lập lịch nhân sự và quản lý vận hành"}, {"id": 206, "chapter": 2, "question": "Khách sạn 150 phòng, đêm qua bán được 120 phòng. Công suất phòng là:", "options": {"A": "120%", "B": "80%", "C": "85%", "D": "75%"}, "correctLetter": "B", "correctText": "80%"}, {"id": 207, "chapter": 2, "question": "Một chuyên gia Nhật Bản sang Cần Thơ làm dự án 8 tháng, cần bếp, máy giặt và giá ưu đãi. Phương án lưu trú và chính sách phù hợp nhất là:", "options": {"A": "Hostel phòng tập thể, giá theo giờ", "B": "Motel ven đường, giá niêm yết theo ngày", "C": "Serviced Apartment hoặc Condotel, áp dụng Long-stay rate", "D": "Glamping, giá cao điểm"}, "correctLetter": "C", "correctText": "Serviced Apartment hoặc Condotel, áp dụng Long-stay rate"}, {"id": 208, "chapter": 2, "question": "Motel (Motor Hotel) là loại khách sạn tọa lạc ở đâu?", "options": {"A": "Dọc các đường quốc lộ, đường cao tốc hoặc giao lộ lớn", "B": "Trên đỉnh núi, thung lũng", "C": "Bờ biển, bãi tắm đẹp", "D": "Trung tâm tài chính thành phố"}, "correctLetter": "A", "correctText": "Dọc các đường quốc lộ, đường cao tốc hoặc giao lộ lớn"}, {"id": 209, "chapter": 3, "question": "Nhà hàng có doanh thu món ăn 120.000.000 đồng; Food Cost mục tiêu tối đa 30%. Chi phí thực phẩm thực tế là 42.000.000 đồng. Nhận định đúng là:", "options": {"A": "Food Cost 25%, thấp hơn mục tiêu", "B": "Food Cost 30%, đạt mục tiêu", "C": "Food Cost thực tế 35%, vượt mục tiêu 5 điểm %, cần rà soát định lượng, giá nhập và food waste", "D": "Food Cost 42%, cần tăng giá gấp đôi"}, "correctLetter": "C", "correctText": "Food Cost thực tế 35%, vượt mục tiêu 5 điểm %, cần rà soát định lượng, giá nhập và food waste"}, {"id": 210, "chapter": 3, "question": "Thứ tự đúng trong quy trình Room Service là:", "options": {"A": "Khách gọi món → Nhận order → Chuyển bếp/bar → Chuẩn bị món → Setup → Giao đến phòng → Phục vụ → Thanh toán/post charge → Thu dọn", "B": "Giao đến phòng → Nhận order → Chuẩn bị món → Thanh toán", "C": "Nhận order → Thanh toán → Chuẩn bị món → Thu dọn → Giao phòng", "D": "Chuẩn bị món → Khách gọi món → Setup → Thu dọn → Giao phòng"}, "correctLetter": "A", "correctText": "Khách gọi món → Nhận order → Chuyển bếp/bar → Chuẩn bị món → Setup → Giao đến phòng → Phục vụ → Thanh toán/post charge → Thu dọn"}, {"id": 211, "chapter": 3, "question": "Pha chế cocktail/mocktail là nhiệm vụ của vị trí nào?", "options": {"A": "Host/Hostess", "B": "Steward", "C": "Commis", "D": "Bartender"}, "correctLetter": "D", "correctText": "Bartender"}, {"id": 212, "chapter": 3, "question": "Average Check là chỉ tiêu phản ánh điều gì?", "options": {"A": "Mức sử dụng chỗ ngồi", "B": "Vòng quay bàn", "C": "Tỷ lệ chi phí thực phẩm", "D": "Giá trị hóa đơn bình quân"}, "correctLetter": "D", "correctText": "Giá trị hóa đơn bình quân"}, {"id": 213, "chapter": 3, "question": "Trong sơ đồ nhà hàng quy mô vừa, Steward trực thuộc nhánh nào?", "options": {"A": "FOH Supervisor", "B": "Executive Chef (bếp)", "C": "Cashier", "D": "Admin/Support"}, "correctLetter": "B", "correctText": "Executive Chef (bếp)"}, {"id": 214, "chapter": 3, "question": "Nhà hàng là nơi gặp gỡ đối tác, giao lưu gia đình, hẹn hò, tổ chức sinh nhật. Đây là chức năng nào?", "options": {"A": "Quản lý nguyên vật liệu", "B": "Cung cấp dịch vụ ăn uống theo set", "C": "Cung cấp không gian giao tiếp và giải trí", "D": "Cung cấp dịch vụ lưu trú"}, "correctLetter": "C", "correctText": "Cung cấp không gian giao tiếp và giải trí"}, {"id": 215, "chapter": 3, "question": "Theo giáo trình, nhà hàng là cơ sở kinh doanh chuyên cung cấp gì?", "options": {"A": "Dịch vụ vận chuyển khách", "B": "Sản phẩm và dịch vụ ăn uống", "C": "Dịch vụ lữ hành trọn gói", "D": "Dịch vụ lưu trú ngắn hạn"}, "correctLetter": "B", "correctText": "Sản phẩm và dịch vụ ăn uống"}, {"id": 216, "chapter": 3, "question": "Nhà hàng theo mùa, nhà hàng trong sự kiện, sự kiện ẩm thực ngắn hạn là ví dụ của mô hình nào?", "options": {"A": "Casual Dining", "B": "Food Court", "C": "Pop-up Restaurant", "D": "Chain Restaurant"}, "correctLetter": "C", "correctText": "Pop-up Restaurant"}, {"id": 217, "chapter": 3, "question": "Theo nguyên tắc “phù hợp với khách mục tiêu”, nhà hàng gia đình cần có những gì trong menu?", "options": {"A": "Món dùng chung, khẩu phần gia đình, món trẻ em", "B": "Chỉ món ăn nhẹ mang đi", "C": "Chỉ đồ uống có cồn", "D": "Set lunch, món phục vụ nhanh, phòng riêng"}, "correctLetter": "A", "correctText": "Món dùng chung, khẩu phần gia đình, món trẻ em"}, {"id": 218, "chapter": 3, "question": "Bên nhận quyền trong mô hình Franchise Restaurant thường phải làm gì?", "options": {"A": "Sở hữu toàn bộ thương hiệu sau khi ký hợp đồng", "B": "Tự do thay đổi logo và công thức món", "C": "Tuân thủ tiêu chuẩn thương hiệu, công thức/quy trình, chất lượng và thanh toán phí nhượng quyền", "D": "Không cần đảm bảo tiêu chuẩn chất lượng"}, "correctLetter": "C", "correctText": "Tuân thủ tiêu chuẩn thương hiệu, công thức/quy trình, chất lượng và thanh toán phí nhượng quyền"}, {"id": 219, "chapter": 3, "question": "Đối với nhà hàng trong khách sạn, phối hợp với Housekeeping gồm những nội dung nào?", "options": {"A": "Theo dõi doanh thu, quản lý công nợ", "B": "Phối hợp phục vụ tiệc, kiểm soát vệ sinh khu vực, phối hợp các sự kiện", "C": "Đặt mua nguyên liệu, kiểm soát nhà cung cấp", "D": "Bảo trì thiết bị bếp, điện, nước"}, "correctLetter": "B", "correctText": "Phối hợp phục vụ tiệc, kiểm soát vệ sinh khu vực, phối hợp các sự kiện"}, {"id": 220, "chapter": 3, "question": "Đặc điểm nào sau đây thuộc nhà hàng gia đình?", "options": {"A": "Không gian thoải mái, menu đa dạng, giá phù hợp, nhiều món dùng chung", "B": "Chỉ phục vụ khách hội nghị", "C": "Không gian sang trọng, nghi thức phục vụ cao cấp", "D": "Chỉ bán món mang đi"}, "correctLetter": "A", "correctText": "Không gian thoải mái, menu đa dạng, giá phù hợp, nhiều món dùng chung"}, {"id": 221, "chapter": 3, "question": "Điểm khác biệt chính giữa nhà hàng chuỗi và nhà hàng nhượng quyền là gì?", "options": {"A": "Chuỗi do cùng chủ thương hiệu vận hành nhiều điểm; nhượng quyền là bên nhận quyền dùng thương hiệu, hệ thống của bên nhượng quyền và trả phí", "B": "Chuỗi phải trả phí nhượng quyền; nhượng quyền thì không", "C": "Chuỗi không có quy trình chuẩn hóa", "D": "Hai mô hình hoàn toàn giống nhau"}, "correctLetter": "A", "correctText": "Chuỗi do cùng chủ thương hiệu vận hành nhiều điểm; nhượng quyền là bên nhận quyền dùng thương hiệu, hệ thống của bên nhượng quyền và trả phí"}, {"id": 222, "chapter": 3, "question": "Nhiệm vụ “xử lý khiếu nại”, “đào tạo nhân viên”, “xây dựng kế hoạch kinh doanh” thuộc vị trí nào?", "options": {"A": "Restaurant Manager", "B": "Host/Hostess", "C": "Commis", "D": "Steward"}, "correctLetter": "A", "correctText": "Restaurant Manager"}, {"id": 223, "chapter": 3, "question": "Menu Engineering phân tích từng món theo những tiêu chí nào?", "options": {"A": "Màu sắc, hình dáng và tên gọi món", "B": "Mức độ phổ biến, mức lợi nhuận, chi phí nguyên liệu và giá bán", "C": "Thời gian mở cửa nhà hàng", "D": "Số nhân viên phục vụ món đó"}, "correctLetter": "B", "correctText": "Mức độ phổ biến, mức lợi nhuận, chi phí nguyên liệu và giá bán"}, {"id": 224, "chapter": 3, "question": "RevPASH là chỉ tiêu gì?", "options": {"A": "Doanh thu trên mỗi phòng có thể bán", "B": "Doanh thu trên mỗi ghế khả dụng theo giờ", "C": "Giá phòng bình quân", "D": "Tỷ lệ chi phí đồ uống"}, "correctLetter": "B", "correctText": "Doanh thu trên mỗi ghế khả dụng theo giờ"}, {"id": 225, "chapter": 3, "question": "Ví dụ nhà hàng món Việt cao cấp không chỉ bán phở, bún, nem mà còn bán không gian và câu chuyện văn hóa cho thấy điều gì?", "options": {"A": "Giá bán là yếu tố duy nhất quyết định", "B": "Nhà hàng chỉ cần chú trọng hương vị món ăn", "C": "Sản phẩm nhà hàng là toàn bộ trải nghiệm của khách, không chỉ món ăn", "D": "Không gian không ảnh hưởng đến khách"}, "correctLetter": "C", "correctText": "Sản phẩm nhà hàng là toàn bộ trải nghiệm của khách, không chỉ món ăn"}, {"id": 226, "chapter": 3, "question": "Kinh doanh nhà hàng là hoạt động tổ chức sản xuất, chế biến và cung cấp sản phẩm ăn uống nhằm mục đích gì?", "options": {"A": "Chỉ tiêu thụ nguyên liệu tồn kho", "B": "Thỏa mãn nhu cầu khách hàng và tạo lợi nhuận cho doanh nghiệp", "C": "Chỉ phục vụ nhu cầu của nhân viên", "D": "Chỉ quảng bá văn hóa địa phương"}, "correctLetter": "B", "correctText": "Thỏa mãn nhu cầu khách hàng và tạo lợi nhuận cho doanh nghiệp"}, {"id": 227, "chapter": 3, "question": "Nhà hàng buffet 200 chỗ thường bỏ lượng lớn thức ăn cuối ngày. Nhóm giải pháp phù hợp nhất là:", "options": {"A": "Tăng giá buffet để bù lãng phí", "B": "Giảm số món nhưng vẫn nấu cùng lượng như cũ", "C": "Nấu nhiều hơn để không bao giờ hết món", "D": "Phân tích dữ liệu bán hàng, dự báo số khách, chia nhỏ mẻ buffet, bổ sung theo nhu cầu thực tế, theo dõi food waste từng món, dùng AI dự báo nhu cầu nguyên liệu"}, "correctLetter": "D", "correctText": "Phân tích dữ liệu bán hàng, dự báo số khách, chia nhỏ mẻ buffet, bổ sung theo nhu cầu thực tế, theo dõi food waste từng món, dùng AI dự báo nhu cầu nguyên liệu"}, {"id": 228, "chapter": 3, "question": "Nhà hàng phải kiểm soát nguồn gốc nguyên liệu, nhiệt độ bảo quản, phòng chống nhiễm chéo vì đặc điểm nào?", "options": {"A": "Có tính cao điểm và thấp điểm", "B": "Yêu cầu cao về vệ sinh an toàn thực phẩm", "C": "Tính thời điểm cao", "D": "Phụ thuộc nhiều vào con người"}, "correctLetter": "B", "correctText": "Yêu cầu cao về vệ sinh an toàn thực phẩm"}, {"id": 229, "chapter": 3, "question": "Nhà hàng có thể hoạt động theo hình thức nào?", "options": {"A": "Chỉ hoạt động trong sân bay", "B": "Chỉ hoạt động trong khách sạn", "C": "Độc lập hoặc là một bộ phận thuộc khách sạn, resort, trung tâm thương mại, sân bay...", "D": "Chỉ hoạt động độc lập"}, "correctLetter": "C", "correctText": "Độc lập hoặc là một bộ phận thuộc khách sạn, resort, trung tâm thương mại, sân bay..."}, {"id": 230, "chapter": 3, "question": "Nhóm khách phù hợp nhất với Casual Dining là:", "options": {"A": "Khách chỉ đặt món giao hàng", "B": "Thực khách chuyên nghiệp tìm nghi thức cao cấp", "C": "Đoàn khách hội nghị 1.000 người", "D": "Gia đình, bạn bè và nhóm khách phổ thông"}, "correctLetter": "D", "correctText": "Gia đình, bạn bè và nhóm khách phổ thông"}, {"id": 231, "chapter": 3, "question": "Theo giáo trình, các khung giờ cao điểm buổi trưa của nhà hàng thường là:", "options": {"A": "18:00–21:00", "B": "11:00–13:30", "C": "14:00–16:00", "D": "06:00–09:00"}, "correctLetter": "B", "correctText": "11:00–13:30"}, {"id": 232, "chapter": 3, "question": "Theo giáo trình, đặc điểm nào sau đây là đặc điểm của kinh doanh nhà hàng?", "options": {"A": "Có tính cao điểm và thấp điểm", "B": "Ít phụ thuộc vào con người", "C": "Sản phẩm dễ lưu kho lâu dài sau chế biến", "D": "Không cần phối hợp giữa các bộ phận"}, "correctLetter": "A", "correctText": "Có tính cao điểm và thấp điểm"}, {"id": 233, "chapter": 3, "question": "Theo giáo trình, khi dùng AI hỗ trợ kinh doanh nhà hàng, người sử dụng cần lưu ý gì?", "options": {"A": "Tin tuyệt đối vào kết quả AI", "B": "Chỉ dùng AI thay cho toàn bộ nhân viên", "C": "Kiểm tra nguồn, đánh giá tính chính xác, không sao chép máy móc, biết đặt câu hỏi, kết hợp dữ liệu thực tế", "D": "Sao chép nguyên văn kết quả AI vào báo cáo"}, "correctLetter": "C", "correctText": "Kiểm tra nguồn, đánh giá tính chính xác, không sao chép máy móc, biết đặt câu hỏi, kết hợp dữ liệu thực tế"}, {"id": 234, "chapter": 3, "question": "Vị trí chịu trách nhiệm quản lý chung hoạt động nhà hàng là:", "options": {"A": "Executive Chef", "B": "Bartender", "C": "Host/Hostess", "D": "Restaurant Manager"}, "correctLetter": "D", "correctText": "Restaurant Manager"}, {"id": 235, "chapter": 3, "question": "Beverage Cost % được tính theo công thức nào?", "options": {"A": "Chi phí nhân sự / doanh thu × 100", "B": "Chi phí đồ uống / doanh thu đồ uống × 100", "C": "Chi phí thực phẩm / doanh thu món ăn × 100", "D": "Doanh thu / số hóa đơn"}, "correctLetter": "B", "correctText": "Chi phí đồ uống / doanh thu đồ uống × 100"}, {"id": 236, "chapter": 3, "question": "Hệ thống gồm nhiều nhà hàng dùng cùng thương hiệu và mô hình vận hành là:", "options": {"A": "Cloud Kitchen", "B": "Independent Restaurant", "C": "Chain Restaurant", "D": "Pop-up Restaurant"}, "correctLetter": "C", "correctText": "Chain Restaurant"}, {"id": 237, "chapter": 3, "question": "Nhà hàng có 30 bàn, buổi tối phục vụ 75 lượt sử dụng bàn. Table Turnover là:", "options": {"A": "0,4 vòng", "B": "2 vòng", "C": "2,5 vòng", "D": "3 vòng"}, "correctLetter": "C", "correctText": "2,5 vòng"}, {"id": 238, "chapter": 3, "question": "Nhà hàng 150 chỗ đạt gần 100% công suất; nhóm 8 khách gọi món lúc 19:00, đến 19:40 chưa đủ món và phàn nàn. Hướng xử lý đúng nhất là:", "options": {"A": "Hủy order và đề nghị khách gọi lại món khác", "B": "Xin lỗi, thông báo rõ; kiểm tra trạng thái món với bếp, ưu tiên món đã xong; quản lý trực tiếp hỗ trợ, áp dụng service recovery; sau ca phân tích nguyên nhân và điều chỉnh quy trình", "C": "Giải thích bếp đang đông nên khách phải chờ thêm", "D": "Đổ lỗi cho bộ phận bếp trước mặt khách"}, "correctLetter": "B", "correctText": "Xin lỗi, thông báo rõ; kiểm tra trạng thái món với bếp, ưu tiên món đã xong; quản lý trực tiếp hỗ trợ, áp dụng service recovery; sau ca phân tích nguyên nhân và điều chỉnh quy trình"}, {"id": 239, "chapter": 3, "question": "Nếu thông tin giữa FOH và BOH không chính xác, hệ quả có thể là gì?", "options": {"A": "Không ảnh hưởng đến khách hàng", "B": "Ra sai món, thiếu món, chậm món, khách phàn nàn, tăng food waste", "C": "Tăng doanh thu và giảm chi phí", "D": "Giảm thời gian chờ của khách"}, "correctLetter": "B", "correctText": "Ra sai món, thiếu món, chậm món, khách phàn nàn, tăng food waste"}, {"id": 240, "chapter": 3, "question": "Thứ tự luồng thông tin khi khách gọi món đúng theo giáo trình là:", "options": {"A": "Khách → Cashier → Waiter → Phục vụ → Bếp", "B": "Khách → Bếp → Waiter → POS → Cashier → Phục vụ", "C": "Waiter → Cashier → Khách → Bếp → POS", "D": "Khách → Waiter nhận order → POS chuyển order → Bếp chế biến → Runner/Waiter nhận món → Phục vụ → Kiểm tra hài lòng → Cashier thanh toán"}, "correctLetter": "D", "correctText": "Khách → Waiter nhận order → POS chuyển order → Bếp chế biến → Runner/Waiter nhận món → Phục vụ → Kiểm tra hài lòng → Cashier thanh toán"}, {"id": 241, "chapter": 3, "question": "Người học dùng AI phân tích mô hình nhà hàng buffet 300 chỗ; AI đưa ra số liệu thị trường không rõ nguồn. Cách xử lý đúng nhất là:", "options": {"A": "Tự sửa số liệu cho đẹp hơn", "B": "Đưa nguyên văn vào báo cáo vì AI đã phân tích", "C": "Kiểm chứng số liệu với nguồn tin cậy và dữ liệu thực tế, ghi rõ thông tin đã xác minh và những điểm AI có thể sai", "D": "Bỏ toàn bộ kết quả AI"}, "correctLetter": "C", "correctText": "Kiểm chứng số liệu với nguồn tin cậy và dữ liệu thực tế, ghi rõ thông tin đã xác minh và những điểm AI có thể sai"}, {"id": 242, "chapter": 3, "question": "Đặc điểm nào sau đây thuộc mô hình QSR?", "options": {"A": "Không gian sang trọng, phục vụ nhiều món theo trình tự", "B": "Menu tương đối đơn giản, quy trình chuẩn hóa cao, giá phổ thông", "C": "Chỉ phục vụ tiệc cưới và hội nghị", "D": "Menu thay đổi theo mùa do đầu bếp sáng tạo"}, "correctLetter": "B", "correctText": "Menu tương đối đơn giản, quy trình chuẩn hóa cao, giá phổ thông"}, {"id": 243, "chapter": 3, "question": "Food Cost % được tính theo công thức nào?", "options": {"A": "Doanh thu / số lượt khách", "B": "Chi phí đồ uống / doanh thu đồ uống × 100", "C": "Chi phí thực phẩm / doanh thu món ăn × 100", "D": "Chi phí nhân sự / doanh thu × 100"}, "correctLetter": "C", "correctText": "Chi phí thực phẩm / doanh thu món ăn × 100"}, {"id": 244, "chapter": 3, "question": "Theo giáo trình, ngoài số chỗ ngồi, quy mô thực tế của nhà hàng còn phụ thuộc vào gì?", "options": {"A": "Chỉ phụ thuộc vào số món trong menu", "B": "Diện tích, mô hình kinh doanh, công suất phục vụ và đặc điểm thị trường", "C": "Chỉ phụ thuộc vào số nhân viên bếp", "D": "Chỉ phụ thuộc vào giá món ăn"}, "correctLetter": "B", "correctText": "Diện tích, mô hình kinh doanh, công suất phục vụ và đặc điểm thị trường"}, {"id": 245, "chapter": 3, "question": "Nhà hàng phục vụ món Trung Quốc, Nhật Bản, Hàn Quốc, Thái Lan thuộc loại nào?", "options": {"A": "Nhà hàng chuyên món", "B": "Nhà hàng Việt Nam", "C": "Nhà hàng Âu", "D": "Nhà hàng Á"}, "correctLetter": "D", "correctText": "Nhà hàng Á"}, {"id": 246, "chapter": 3, "question": "Rửa dụng cụ, vệ sinh khu vực bếp, phân loại rác là nhiệm vụ của vị trí nào?", "options": {"A": "Bartender", "B": "Sommelier", "C": "Steward", "D": "Host/Hostess"}, "correctLetter": "C", "correctText": "Steward"}, {"id": 247, "chapter": 3, "question": "Nội dung nào sau đây là nhiệm vụ của nhà hàng theo giáo trình?", "options": {"A": "Cấp chứng nhận an toàn thực phẩm", "B": "Cung cấp phòng nghỉ cho khách", "C": "Sản xuất trang thiết bị bếp", "D": "Giảm thiểu lãng phí thực phẩm"}, "correctLetter": "D", "correctText": "Giảm thiểu lãng phí thực phẩm"}, {"id": 248, "chapter": 3, "question": "Thực đơn cần thể hiện những thông tin nào?", "options": {"A": "Tên nhân viên phục vụ và ca làm việc", "B": "Lương bếp trưởng và chi phí điện nước", "C": "Giá nhập nguyên liệu và tên nhà cung cấp", "D": "Tên món, mô tả, giá bán, thành phần chính, hình ảnh, thông tin dị ứng, lựa chọn khẩu phần"}, "correctLetter": "D", "correctText": "Tên món, mô tả, giá bán, thành phần chính, hình ảnh, thông tin dị ứng, lựa chọn khẩu phần"}, {"id": 249, "chapter": 3, "question": "Hình thức khách trả mức giá cố định và tự lựa chọn món trong khu vực bày món là:", "options": {"A": "Room Service", "B": "À la carte", "C": "Buffet", "D": "Set Menu"}, "correctLetter": "C", "correctText": "Buffet"}, {"id": 250, "chapter": 3, "question": "Một nhà đầu tư có vốn hạn chế, muốn bán món ăn qua ứng dụng giao đồ ăn, không cần không gian phục vụ tại chỗ. Mô hình và yêu cầu quản lý phù hợp nhất là:", "options": {"A": "Banquet Restaurant; tập trung tiệc cưới", "B": "Food Court; thuê nhiều quầy trong trung tâm thương mại", "C": "Fine Dining; chú trọng nghi thức phục vụ tại bàn", "D": "Cloud Kitchen; quản lý tốt thời gian chế biến, đóng gói và phối hợp nền tảng giao hàng"}, "correctLetter": "D", "correctText": "Cloud Kitchen; quản lý tốt thời gian chế biến, đóng gói và phối hợp nền tảng giao hàng"}, {"id": 251, "chapter": 3, "question": "Kiểm tra nguồn gốc rõ ràng, tươi sạch khi nhập hàng thuộc khâu nào trong an toàn vệ sinh thực phẩm?", "options": {"A": "Phục vụ", "B": "Nguyên liệu", "C": "Bảo quản", "D": "Chế biến"}, "correctLetter": "B", "correctText": "Nguyên liệu"}, {"id": 252, "chapter": 3, "question": "Vị trí chịu trách nhiệm quản lý toàn bộ hoạt động bếp là:", "options": {"A": "Captain", "B": "Executive Chef", "C": "Commis", "D": "Restaurant Manager"}, "correctLetter": "B", "correctText": "Executive Chef"}, {"id": 253, "chapter": 3, "question": "Trong Tình huống minh họa 1 Chương 3, các bộ phận cần phối hợp khi khách chờ món lâu theo thứ tự nào?", "options": {"A": "Restaurant Manager → Cashier → Host", "B": "Host → Waiter → Captain → Kitchen → Restaurant Manager", "C": "Kitchen → Host → Cashier → Waiter", "D": "Waiter → Steward → Bartender → Host"}, "correctLetter": "B", "correctText": "Host → Waiter → Captain → Kitchen → Restaurant Manager"}, {"id": 254, "chapter": 3, "question": "Hạn chế của nhà hàng độc lập theo giáo trình là gì?", "options": {"A": "Khó xây dựng thương hiệu quy mô lớn, marketing và công nghệ có thể hạn chế, phụ thuộc năng lực chủ đầu tư", "B": "Bắt buộc dùng công thức của tập đoàn", "C": "Không được thay đổi menu", "D": "Phải trả phí nhượng quyền định kỳ"}, "correctLetter": "A", "correctText": "Khó xây dựng thương hiệu quy mô lớn, marketing và công nghệ có thể hạn chế, phụ thuộc năng lực chủ đầu tư"}, {"id": 255, "chapter": 3, "question": "Theo giáo trình, giá bán món ăn cần đảm bảo điều kiện nào?", "options": {"A": "Giá bán = Chi phí vận hành", "B": "Giá bán = Giá vốn", "C": "Giá bán > Giá vốn + Chi phí vận hành + Lợi nhuận mục tiêu", "D": "Giá bán < Giá vốn + Chi phí vận hành"}, "correctLetter": "C", "correctText": "Giá bán > Giá vốn + Chi phí vận hành + Lợi nhuận mục tiêu"}, {"id": 256, "chapter": 3, "question": "Nhà hàng 80 ghế mở cửa 5 giờ buổi tối, doanh thu 32.000.000 đồng. RevPASH là:", "options": {"A": "6.400.000 đồng/ghế/giờ", "B": "64.000 đồng/ghế/giờ", "C": "80.000 đồng/ghế/giờ", "D": "400.000 đồng/ghế/giờ"}, "correctLetter": "C", "correctText": "80.000 đồng/ghế/giờ"}, {"id": 257, "chapter": 3, "question": "Một resort cần phục vụ: khách lưu trú ăn sáng đông người, khách gọi món lên phòng lúc khuya, và tiệc cưới 300 khách cuối tuần. Ghép hình thức phù hợp:", "options": {"A": "À la carte – Delivery – Take-away", "B": "Set Menu – Take-away – Food Court", "C": "Breakfast Buffet – Room Service – Banquet", "D": "Room Service – Buffet – Cloud Kitchen"}, "correctLetter": "C", "correctText": "Breakfast Buffet – Room Service – Banquet"}, {"id": 258, "chapter": 3, "question": "Buffet, canteen, food court là ví dụ của mô hình nào?", "options": {"A": "Nhà hàng tự phục vụ (Self-Service Restaurant)", "B": "Cloud Kitchen", "C": "Nhà hàng phục vụ tại bàn (Table Service)", "D": "Nhà hàng cao cấp (Fine Dining)"}, "correctLetter": "A", "correctText": "Nhà hàng tự phục vụ (Self-Service Restaurant)"}, {"id": 259, "chapter": 3, "question": "Theo giáo trình, nhà hàng vừa có quy mô khoảng bao nhiêu chỗ?", "options": {"A": "Trên 300 chỗ", "B": "50–150 chỗ", "C": "Dưới 50 chỗ", "D": "150–300 chỗ"}, "correctLetter": "B", "correctText": "50–150 chỗ"}, {"id": 260, "chapter": 3, "question": "Phở, bún, cơm, món ba miền và đặc sản địa phương là món đặc trưng của loại nhà hàng nào?", "options": {"A": "Nhà hàng Việt Nam", "B": "Nhà hàng Á", "C": "Nhà hàng chuyên món", "D": "Nhà hàng Âu"}, "correctLetter": "A", "correctText": "Nhà hàng Việt Nam"}, {"id": 261, "chapter": 3, "question": "Nhà hàng phục vụ khách công vụ cần đáp ứng yêu cầu nào?", "options": {"A": "Vị trí thuận tiện, phục vụ nhanh, không gian yên tĩnh, Wi-Fi, phòng riêng, hóa đơn chuyên nghiệp", "B": "Chỉ phục vụ món giao hàng", "C": "Hoạt động trong thời gian giới hạn", "D": "Nhiều món dùng chung, có khu vui chơi trẻ em"}, "correctLetter": "A", "correctText": "Vị trí thuận tiện, phục vụ nhanh, không gian yên tĩnh, Wi-Fi, phòng riêng, hóa đơn chuyên nghiệp"}, {"id": 262, "chapter": 3, "question": "Khi xây dựng sơ đồ tổ chức nhà hàng 300 chỗ kết hợp tiệc và buffet, phương án hợp lý nhất là:", "options": {"A": "Restaurant Manager điều hành các nhánh Banquet, Buffet, À la carte, Bar, Kitchen (có Pastry, Steward) và hỗ trợ Kho, Purchasing", "B": "Bỏ bộ phận Steward vì không tiếp xúc khách", "C": "Chỉ cần một quản lý và hai nhân viên phục vụ", "D": "Gộp Bar, Bếp và Kho thành một vị trí"}, "correctLetter": "A", "correctText": "Restaurant Manager điều hành các nhánh Banquet, Buffet, À la carte, Bar, Kitchen (có Pastry, Steward) và hỗ trợ Kho, Purchasing"}, {"id": 263, "chapter": 3, "question": "Đặc điểm nào phân biệt Fine Dining với Casual Dining?", "options": {"A": "Fine Dining tự phục vụ; Casual Dining phục vụ tại bàn", "B": "Fine Dining chú trọng nghi thức phục vụ, nhiều món theo trình tự, giá cao; Casual Dining thoải mái, giá trung bình", "C": "Hai mô hình hoàn toàn giống nhau", "D": "Fine Dining giá rẻ; Casual Dining giá cao"}, "correctLetter": "B", "correctText": "Fine Dining chú trọng nghi thức phục vụ, nhiều món theo trình tự, giá cao; Casual Dining thoải mái, giá trung bình"}, {"id": 264, "chapter": 3, "question": "KDS trong nhà hàng hiện đại là gì?", "options": {"A": "Phần mềm quản lý khách sạn", "B": "Màn hình hiển thị bếp", "C": "Máy thanh toán thẻ", "D": "Hệ thống khóa cửa thông minh"}, "correctLetter": "B", "correctText": "Màn hình hiển thị bếp"}, {"id": 265, "chapter": 3, "question": "Average Check được tính theo công thức nào?", "options": {"A": "Doanh thu / số lượt khách hoặc số hóa đơn", "B": "Doanh thu / số ghế khả dụng / thời gian", "C": "Số lượt sử dụng bàn / số bàn", "D": "Chi phí thực phẩm / doanh thu món ăn × 100"}, "correctLetter": "A", "correctText": "Doanh thu / số lượt khách hoặc số hóa đơn"}, {"id": 266, "chapter": 3, "question": "Nhiệm vụ nào sau đây thuộc vị trí Host/Hostess?", "options": {"A": "Pha chế đồ uống, kiểm soát nguyên liệu bar", "B": "Rửa dụng cụ, phân loại rác", "C": "Kiểm tra đặt bàn, xác nhận số khách, quản lý danh sách chờ", "D": "Xây dựng công thức món, kiểm soát food cost"}, "correctLetter": "C", "correctText": "Kiểm tra đặt bàn, xác nhận số khách, quản lý danh sách chờ"}, {"id": 267, "chapter": 3, "question": "Bài học quản lý rút ra từ đặc điểm “tính thời điểm cao” của nhà hàng là gì?", "options": {"A": "Nên để khách tự lấy món", "B": "Nên chế biến sẵn tất cả món từ sáng", "C": "Phải phối hợp FOH – BOH để phục vụ đúng thời điểm khách mong muốn, dù món ngon nhưng trễ vẫn bị đánh giá thấp", "D": "Chỉ cần món ăn ngon, thời gian không quan trọng"}, "correctLetter": "C", "correctText": "Phải phối hợp FOH – BOH để phục vụ đúng thời điểm khách mong muốn, dù món ngon nhưng trễ vẫn bị đánh giá thấp"}, {"id": 268, "chapter": 3, "question": "Món A bán rất chạy nhưng lợi nhuận thấp; món B lợi nhuận cao nhưng ít người gọi. Hướng xử lý hợp lý theo Menu Engineering là:", "options": {"A": "Loại bỏ ngay cả hai món", "B": "Giữ nguyên, không cần phân tích", "C": "Tăng giá cả hai món gấp đôi", "D": "Xem xét điều chỉnh giá vốn/định lượng hoặc giá bán món A; tăng quảng bá, vị trí nổi bật trên menu cho món B"}, "correctLetter": "D", "correctText": "Xem xét điều chỉnh giá vốn/định lượng hoặc giá bán món A; tăng quảng bá, vị trí nổi bật trên menu cho món B"}, {"id": 269, "chapter": 3, "question": "QSR là viết tắt của mô hình nào?", "options": {"A": "Quiet Service Room", "B": "Quick Seafood Restaurant", "C": "Quick Service Restaurant", "D": "Quality Service Restaurant"}, "correctLetter": "C", "correctText": "Quick Service Restaurant"}, {"id": 270, "chapter": 3, "question": "Hoạt động nào sau đây thuộc phạm vi kinh doanh nhà hàng theo giáo trình?", "options": {"A": "Thiết kế tour, đặt vé máy bay, làm visa", "B": "Sản xuất thiết bị bếp và bàn ghế", "C": "Xây dựng khách sạn, bán phòng, quản lý buồng", "D": "Nghiên cứu thị trường, thiết kế thực đơn, quản lý chi phí, marketing và chăm sóc khách hàng"}, "correctLetter": "D", "correctText": "Nghiên cứu thị trường, thiết kế thực đơn, quản lý chi phí, marketing và chăm sóc khách hàng"}, {"id": 271, "chapter": 3, "question": "Mô hình nhà hàng hoạt động trong thời gian hoặc địa điểm giới hạn là:", "options": {"A": "Pop-up Restaurant", "B": "Food Court", "C": "Cloud Kitchen", "D": "Chain Restaurant"}, "correctLetter": "A", "correctText": "Pop-up Restaurant"}, {"id": 272, "chapter": 3, "question": "Khối quản lý nhà hàng quy mô vừa và lớn gồm những vị trí nào?", "options": {"A": "Executive Chef, Sous Chef, Commis", "B": "Restaurant Manager, Assistant Restaurant Manager, Supervisor/Captain", "C": "Host/Hostess, Waiter, Cashier", "D": "Kế toán, Nhân sự, Marketing"}, "correctLetter": "B", "correctText": "Restaurant Manager, Assistant Restaurant Manager, Supervisor/Captain"}, {"id": 273, "chapter": 3, "question": "Do sản phẩm khó lưu kho sau chế biến, nhà hàng cần kiểm soát tốt những yếu tố nào?", "options": {"A": "Giá phòng khách sạn lân cận", "B": "Số nhân viên nghỉ phép trong tháng", "C": "Lượng khách dự kiến, định lượng món, tồn kho nguyên liệu, thời gian bảo quản, food waste", "D": "Số lượng bàn ghế và màu sơn tường"}, "correctLetter": "C", "correctText": "Lượng khách dự kiến, định lượng món, tồn kho nguyên liệu, thời gian bảo quản, food waste"}, {"id": 274, "chapter": 3, "question": "Mô hình nhà hàng cao cấp, chú trọng chất lượng món ăn, không gian và nghi thức phục vụ là:", "options": {"A": "Food Court", "B": "Fine Dining Restaurant", "C": "Quick Service Restaurant", "D": "Casual Dining Restaurant"}, "correctLetter": "B", "correctText": "Fine Dining Restaurant"}, {"id": 275, "chapter": 3, "question": "Chỉ tiêu Food Cost % giúp nhà hàng theo dõi điều gì?", "options": {"A": "Mức độ hài lòng của khách", "B": "Số giao dịch bị hủy", "C": "Mức độ kiểm soát nguyên liệu và giá vốn món ăn", "D": "Số lượt sử dụng bàn"}, "correctLetter": "C", "correctText": "Mức độ kiểm soát nguyên liệu và giá vốn món ăn"}, {"id": 276, "chapter": 3, "question": "Ví dụ khách gọi bò bít tết Medium Rare, bếp phải chế biến theo yêu cầu độ chín minh họa đặc điểm nào?", "options": {"A": "Sản phẩm khó lưu kho sau khi chế biến", "B": "Đòi hỏi khả năng phối hợp cao", "C": "Có tính cao điểm và thấp điểm", "D": "Tính thời điểm cao"}, "correctLetter": "A", "correctText": "Sản phẩm khó lưu kho sau khi chế biến"}, {"id": 277, "chapter": 3, "question": "Từ kết quả Menu Engineering, nhà hàng có thể đưa ra quyết định nào?", "options": {"A": "Món nên quảng bá, món cần điều chỉnh, món nên giữ lại, món nên loại bỏ", "B": "Tuyển dụng thêm nhân viên bếp", "C": "Thay đổi vị trí nhà hàng", "D": "Đóng cửa nhà hàng vào cuối tuần"}, "correctLetter": "A", "correctText": "Món nên quảng bá, món cần điều chỉnh, món nên giữ lại, món nên loại bỏ"}, {"id": 278, "chapter": 3, "question": "Hạn chế nhiễm chéo và kiểm soát nhiệt độ thuộc khâu nào trong an toàn vệ sinh thực phẩm?", "options": {"A": "Chế biến", "B": "Nguyên liệu", "C": "Xử lý chất thải", "D": "Thanh toán"}, "correctLetter": "A", "correctText": "Chế biến"}, {"id": 279, "chapter": 3, "question": "Hoạt động nào sau đây thuộc phần “dịch vụ” của nhà hàng?", "options": {"A": "Nguyên liệu thực phẩm", "B": "Bánh và món tráng miệng", "C": "Tư vấn món và phục vụ bàn", "D": "Món ăn và đồ uống"}, "correctLetter": "C", "correctText": "Tư vấn món và phục vụ bàn"}, {"id": 280, "chapter": 3, "question": "Hình thức khách lựa chọn từng món riêng biệt trong thực đơn được gọi là:", "options": {"A": "À la carte", "B": "Buffet", "C": "Set Menu", "D": "Take-away"}, "correctLetter": "A", "correctText": "À la carte"}, {"id": 281, "chapter": 3, "question": "Café & Bistro là mô hình kết hợp những yếu tố nào?", "options": {"A": "Nhiều quầy hàng trong trung tâm thương mại", "B": "Bếp tập trung chỉ để giao hàng", "C": "Tiệc cưới, hội nghị, Gala Dinner", "D": "Đồ uống, bánh, món ăn nhẹ, không gian làm việc, giao tiếp và thư giãn"}, "correctLetter": "D", "correctText": "Đồ uống, bánh, món ăn nhẹ, không gian làm việc, giao tiếp và thư giãn"}, {"id": 282, "chapter": 3, "question": "Theo giáo trình, sản phẩm của nhà hàng bao gồm những gì?", "options": {"A": "Chỉ đồ uống", "B": "Chỉ món ăn", "C": "Chỉ không gian phục vụ", "D": "Món ăn, đồ uống và toàn bộ trải nghiệm của khách hàng"}, "correctLetter": "D", "correctText": "Món ăn, đồ uống và toàn bộ trải nghiệm của khách hàng"}, {"id": 283, "chapter": 3, "question": "Table Turnover là chỉ tiêu gì?", "options": {"A": "Giá trị hóa đơn bình quân", "B": "Hủy giao dịch", "C": "Vòng quay bàn", "D": "Lãng phí thực phẩm"}, "correctLetter": "C", "correctText": "Vòng quay bàn"}, {"id": 284, "chapter": 3, "question": "Host/Hostess, Waiter/Waitress, Cashier thuộc bộ phận nào của nhà hàng?", "options": {"A": "Bộ phận phục vụ – Front of House (FOH)", "B": "Khối quản lý", "C": "Bộ phận bếp – Back of House (BOH)", "D": "Bộ phận hỗ trợ"}, "correctLetter": "A", "correctText": "Bộ phận phục vụ – Front of House (FOH)"}, {"id": 285, "chapter": 3, "question": "Hình thức khách chọn một thực đơn gồm nhiều món với mức giá cố định là:", "options": {"A": "Delivery", "B": "Room Service", "C": "À la carte", "D": "Set Menu"}, "correctLetter": "D", "correctText": "Set Menu"}, {"id": 286, "chapter": 3, "question": "Theo giáo trình, AI có thể phân tích dữ liệu bán hàng 12 tháng để dự báo “cuối tuần lượng khách tăng 25%”. Nhà hàng nên làm gì?", "options": {"A": "Tăng nhân sự phục vụ và chuẩn bị thêm nguyên liệu", "B": "Giảm nhân sự để tiết kiệm chi phí", "C": "Đóng cửa cuối tuần", "D": "Giữ nguyên kế hoạch như ngày thường"}, "correctLetter": "A", "correctText": "Tăng nhân sự phục vụ và chuẩn bị thêm nguyên liệu"}, {"id": 287, "chapter": 3, "question": "Show cooking, Chef's table, Open kitchen thuộc xu hướng nào của nhà hàng hiện đại?", "options": {"A": "Nhà hàng xanh", "B": "Trải nghiệm ẩm thực", "C": "Delivery và Online Food Business", "D": "Nhà hàng không tiền mặt"}, "correctLetter": "B", "correctText": "Trải nghiệm ẩm thực"}, {"id": 288, "chapter": 3, "question": "Món ăn có giá vốn 60.000 đồng, chi phí vận hành phân bổ 40.000 đồng/món, lợi nhuận mục tiêu 30.000 đồng/món. Theo nguyên tắc định giá trong giáo trình, giá bán hợp lý phải:", "options": {"A": "Nhỏ hơn 90.000 đồng", "B": "Khoảng 100.000 đồng", "C": "Lớn hơn 130.000 đồng", "D": "Bằng 60.000 đồng"}, "correctLetter": "C", "correctText": "Lớn hơn 130.000 đồng"}, {"id": 289, "chapter": 3, "question": "FOH là viết tắt của cụm từ nào?", "options": {"A": "Floor of House", "B": "Food of House", "C": "Front of House", "D": "Front of Hotel"}, "correctLetter": "C", "correctText": "Front of House"}, {"id": 290, "chapter": 3, "question": "Nhóm nào thuộc xu hướng “nhà hàng không tiền mặt”?", "options": {"A": "Giảm nhựa, tiết kiệm điện, nước", "B": "Show cooking, Chef's table, Open kitchen", "C": "Ghi nhớ món yêu thích, ngày sinh nhật", "D": "QR Payment, ví điện tử, thẻ ngân hàng, Mobile Banking"}, "correctLetter": "D", "correctText": "QR Payment, ví điện tử, thẻ ngân hàng, Mobile Banking"}, {"id": 291, "chapter": 3, "question": "Nhà hàng hoạt động độc lập, không thuộc chuỗi nhà hàng lớn được gọi là:", "options": {"A": "Chain Restaurant", "B": "Independent Restaurant", "C": "Pop-up Restaurant", "D": "Franchise Restaurant"}, "correctLetter": "B", "correctText": "Independent Restaurant"}, {"id": 292, "chapter": 3, "question": "Nội dung cần kiểm soát trong khâu xử lý chất thải của nhà hàng gồm:", "options": {"A": "Vệ sinh cá nhân và dụng cụ khi chế biến", "B": "Kiểm tra nguồn gốc nguyên liệu khi nhập hàng", "C": "Bảo quản đúng nhiệt độ, áp dụng FIFO/FEFO", "D": "Phân loại rác, thu gom đúng quy trình, hạn chế mùi và côn trùng, giảm lãng phí thực phẩm"}, "correctLetter": "D", "correctText": "Phân loại rác, thu gom đúng quy trình, hạn chế mùi và côn trùng, giảm lãng phí thực phẩm"}, {"id": 293, "chapter": 3, "question": "Nhà hàng khách sạn phục vụ những nhóm khách nào theo giáo trình?", "options": {"A": "Chỉ khách mua mang đi", "B": "Chỉ khách lưu trú tại khách sạn", "C": "Chỉ nhân viên khách sạn", "D": "Khách lưu trú, khách bên ngoài, đoàn khách, khách hội nghị, khách sự kiện"}, "correctLetter": "D", "correctText": "Khách lưu trú, khách bên ngoài, đoàn khách, khách hội nghị, khách sự kiện"}, {"id": 294, "chapter": 3, "question": "Nhà hàng buffet cần chú trọng kiểm soát những nội dung nào?", "options": {"A": "Phí nhượng quyền thương hiệu", "B": "Thời gian giao hàng và bao bì", "C": "Lượng thực phẩm, tổ chức line buffet khoa học và food waste", "D": "Nghi thức phục vụ từng món theo trình tự"}, "correctLetter": "C", "correctText": "Lượng thực phẩm, tổ chức line buffet khoa học và food waste"}, {"id": 295, "chapter": 3, "question": "Theo giáo trình, nhà hàng nhỏ có quy mô dưới bao nhiêu chỗ?", "options": {"A": "Dưới 50 chỗ", "B": "Dưới 150 chỗ", "C": "Dưới 300 chỗ", "D": "Dưới 100 chỗ"}, "correctLetter": "A", "correctText": "Dưới 50 chỗ"}, {"id": 296, "chapter": 3, "question": "Seat Occupancy phản ánh điều gì?", "options": {"A": "Mức sử dụng chỗ ngồi", "B": "Mức độ hài lòng của khách", "C": "Vòng quay bàn", "D": "Giá trị hóa đơn bình quân"}, "correctLetter": "A", "correctText": "Mức sử dụng chỗ ngồi"}, {"id": 297, "chapter": 3, "question": "Bộ phận hỗ trợ của nhà hàng có thể bao gồm những bộ phận nào?", "options": {"A": "Executive Chef, Pastry Chef, Kitchen Steward", "B": "Kế toán, nhân sự, marketing, mua hàng, kho, kỹ thuật, CNTT, an ninh", "C": "Host, Waiter, Captain, Bartender", "D": "Restaurant Manager, Supervisor, Captain"}, "correctLetter": "B", "correctText": "Kế toán, nhân sự, marketing, mua hàng, kho, kỹ thuật, CNTT, an ninh"}, {"id": 298, "chapter": 3, "question": "Tiệc cưới, Gala Dinner, tiệc cocktail thuộc chức năng nào của nhà hàng?", "options": {"A": "Cung cấp dịch vụ ăn uống theo món", "B": "Cung cấp không gian làm việc", "C": "Cung cấp dịch vụ tổ chức sự kiện", "D": "Cung cấp dịch vụ lưu trú"}, "correctLetter": "C", "correctText": "Cung cấp dịch vụ tổ chức sự kiện"}, {"id": 299, "chapter": 3, "question": "Lợi ích nổi bật của mô hình nhà hàng tự phục vụ là gì?", "options": {"A": "Giảm chi phí nhân công, phục vụ số lượng khách lớn, tốc độ phục vụ nhanh", "B": "Chú trọng nghi thức phục vụ nhiều món theo trình tự", "C": "Giá bán cao, không gian sang trọng", "D": "Nhân viên tiếp xúc trực tiếp, tư vấn từng món"}, "correctLetter": "A", "correctText": "Giảm chi phí nhân công, phục vụ số lượng khách lớn, tốc độ phục vụ nhanh"}, {"id": 300, "chapter": 3, "question": "Khu vực gồm nhiều quầy hàng ăn uống tập trung trong một không gian chung là:", "options": {"A": "Bistro", "B": "Cloud Kitchen", "C": "Food Court", "D": "Banquet"}, "correctLetter": "C", "correctText": "Food Court"}, {"id": 301, "chapter": 3, "question": "Vị trí nào là vị trí tiếp xúc đầu tiên với khách trong nhà hàng?", "options": {"A": "Waiter/Waitress", "B": "Steward", "C": "Cashier", "D": "Host/Hostess"}, "correctLetter": "D", "correctText": "Host/Hostess"}, {"id": 302, "chapter": 3, "question": "Briefing nhân viên được thực hiện ở bước nào trong quy trình phục vụ?", "options": {"A": "Chuẩn bị trước ca", "B": "Đón khách", "C": "Tiễn khách", "D": "Thanh toán"}, "correctLetter": "A", "correctText": "Chuẩn bị trước ca"}, {"id": 303, "chapter": 3, "question": "Khi nhận order, nhân viên phục vụ cần thực hiện những thao tác nào?", "options": {"A": "Chuyển order sau khi khách đã ăn xong", "B": "Ghi nhớ trong đầu, không cần xác nhận", "C": "Lắng nghe, ghi nhận chính xác, xác nhận lại order, ghi chú yêu cầu đặc biệt, chuyển order cho bếp/bar", "D": "Tự quyết định món cho khách"}, "correctLetter": "C", "correctText": "Lắng nghe, ghi nhận chính xác, xác nhận lại order, ghi chú yêu cầu đặc biệt, chuyển order cho bếp/bar"}, {"id": 304, "chapter": 3, "question": "Nhà hàng 120 chỗ, giờ cao điểm có 96 chỗ được sử dụng. Seat Occupancy là:", "options": {"A": "75%", "B": "80%", "C": "96%", "D": "120%"}, "correctLetter": "B", "correctText": "80%"}, {"id": 305, "chapter": 3, "question": "Mô hình bếp tập trung chế biến món ăn chủ yếu để giao hàng là:", "options": {"A": "Buffet Restaurant", "B": "Café & Bistro", "C": "Food Court", "D": "Cloud Kitchen"}, "correctLetter": "D", "correctText": "Cloud Kitchen"}, {"id": 306, "chapter": 3, "question": "Doanh thu đồ uống 40.000.000 đồng, chi phí đồ uống 10.000.000 đồng. Beverage Cost % là:", "options": {"A": "40%", "B": "25%", "C": "75%", "D": "10%"}, "correctLetter": "B", "correctText": "25%"}, {"id": 307, "chapter": 3, "question": "Ưu điểm của hình thức À la carte là gì?", "options": {"A": "Khách có nhiều lựa chọn, dễ cá nhân hóa, phù hợp nhà hàng phục vụ tại bàn", "B": "Khách tự lấy món không giới hạn", "C": "Giá cố định cho toàn bộ thực đơn", "D": "Món được giao đến tận nhà"}, "correctLetter": "A", "correctText": "Khách có nhiều lựa chọn, dễ cá nhân hóa, phù hợp nhà hàng phục vụ tại bàn"}, {"id": 308, "chapter": 3, "question": "Nguyên tắc FIFO/FEFO được áp dụng ở khâu nào trong an toàn vệ sinh thực phẩm?", "options": {"A": "Phục vụ", "B": "Xử lý chất thải", "C": "Bảo quản", "D": "Thanh toán"}, "correctLetter": "C", "correctText": "Bảo quản"}, {"id": 309, "chapter": 3, "question": "Nhà hàng hiện đại tạo trải nghiệm ẩm thực thông qua những yếu tố nào?", "options": {"A": "Chỉ số lượng món trong menu", "B": "Chỉ giá bán thấp", "C": "Không gian, âm nhạc, ánh sáng, nghệ thuật trình bày, phong cách phục vụ, câu chuyện món ăn, văn hóa địa phương", "D": "Chỉ tốc độ phục vụ"}, "correctLetter": "C", "correctText": "Không gian, âm nhạc, ánh sáng, nghệ thuật trình bày, phong cách phục vụ, câu chuyện món ăn, văn hóa địa phương"}, {"id": 310, "chapter": 3, "question": "Nhiệm vụ nào sau đây thuộc vị trí Waiter/Waitress?", "options": {"A": "Quản lý danh sách chờ và dẫn khách vào bàn", "B": "Vệ sinh thiết bị bếp và phân loại rác", "C": "Xây dựng menu và quản lý nhân sự bếp", "D": "Giới thiệu menu, tư vấn món, nhận order, phục vụ, theo dõi nhu cầu khách"}, "correctLetter": "D", "correctText": "Giới thiệu menu, tư vấn món, nhận order, phục vụ, theo dõi nhu cầu khách"}, {"id": 311, "chapter": 3, "question": "Nguyên tắc “đa dạng nhưng có kiểm soát” khi xây dựng menu có nghĩa là gì?", "options": {"A": "Càng nhiều món càng tốt để khách lựa chọn", "B": "Chỉ nên có một món duy nhất", "C": "Không nên đưa quá nhiều món nếu nhà hàng không đủ năng lực kiểm soát nguyên liệu và chất lượng", "D": "Thay đổi toàn bộ menu mỗi ngày"}, "correctLetter": "C", "correctText": "Không nên đưa quá nhiều món nếu nhà hàng không đủ năng lực kiểm soát nguyên liệu và chất lượng"}, {"id": 312, "chapter": 3, "question": "Trong nhà hàng, Sommelier thuộc bộ phận nào?", "options": {"A": "Back of House (BOH)", "B": "Bộ phận kho", "C": "Bộ phận hỗ trợ", "D": "Front of House (FOH)"}, "correctLetter": "D", "correctText": "Front of House (FOH)"}, {"id": 313, "chapter": 3, "question": "Theo bảng vai trò AI trong nhà hàng, ở hoạt động “Phản hồi”, AI được ứng dụng để làm gì?", "options": {"A": "Phân tích giá vốn", "B": "Hỗ trợ lập lịch làm việc", "C": "Phân tích review", "D": "Dự báo nhu cầu nguyên liệu"}, "correctLetter": "C", "correctText": "Phân tích review"}, {"id": 314, "chapter": 3, "question": "Mô hình nhà hàng phong cách thoải mái, cân bằng chất lượng món ăn và mức giá là:", "options": {"A": "Pop-up Restaurant", "B": "Cloud Kitchen", "C": "Casual Dining Restaurant", "D": "Fine Dining Restaurant"}, "correctLetter": "C", "correctText": "Casual Dining Restaurant"}, {"id": 315, "chapter": 3, "question": "Chuỗi “Khách đặt tiệc → Sales → Banquet → Bếp → Kho → Phục vụ setup → Kế toán” minh họa đặc điểm nào?", "options": {"A": "Tính cao điểm và thấp điểm", "B": "Yêu cầu cao về vệ sinh", "C": "Sản phẩm khó lưu kho sau chế biến", "D": "Đòi hỏi khả năng phối hợp cao giữa nhiều bộ phận"}, "correctLetter": "D", "correctText": "Đòi hỏi khả năng phối hợp cao giữa nhiều bộ phận"}, {"id": 316, "chapter": 3, "question": "Vì sao nhà hàng cần theo dõi chỉ tiêu Void và Discount?", "options": {"A": "Để xác định quy mô chỗ ngồi", "B": "Để tính lương cho nhân viên bếp", "C": "Để tính vòng quay bàn", "D": "Để kiểm soát giao dịch bị hủy, giá trị và nguyên nhân giảm giá, hạn chế thất thoát doanh thu"}, "correctLetter": "D", "correctText": "Để kiểm soát giao dịch bị hủy, giá trị và nguyên nhân giảm giá, hạn chế thất thoát doanh thu"}, {"id": 317, "chapter": 3, "question": "Hình thức khách mua món ăn và mang đi được gọi là:", "options": {"A": "À la carte", "B": "Take-away", "C": "Room Service", "D": "Delivery"}, "correctLetter": "B", "correctText": "Take-away"}, {"id": 318, "chapter": 3, "question": "Khi kinh doanh Delivery, nhà hàng cần kiểm soát những nội dung nào?", "options": {"A": "Thời gian chuẩn bị, thời gian giao, bao bì, nhiệt độ món, tính chính xác đơn hàng, phản hồi khách", "B": "Line buffet và số món tự chọn", "C": "Nghi thức phục vụ tại bàn và trang trí bàn tiệc", "D": "Số phòng khách lưu trú"}, "correctLetter": "A", "correctText": "Thời gian chuẩn bị, thời gian giao, bao bì, nhiệt độ món, tính chính xác đơn hàng, phản hồi khách"}, {"id": 319, "chapter": 3, "question": "Đối với nhà hàng trong khách sạn, phối hợp “đặt mua nguyên liệu, kiểm soát nhà cung cấp, theo dõi giá” là với bộ phận nào?", "options": {"A": "Kế toán", "B": "Front Office", "C": "Housekeeping", "D": "Purchasing"}, "correctLetter": "D", "correctText": "Purchasing"}, {"id": 320, "chapter": 3, "question": "Nhiệm vụ nào sau đây thuộc Executive Chef?", "options": {"A": "Pha chế cocktail và mocktail", "B": "Xây dựng menu, công thức; kiểm soát chất lượng món, nguyên liệu và food cost", "C": "Nhận order và hỗ trợ thanh toán", "D": "Chào đón khách và quản lý danh sách chờ"}, "correctLetter": "B", "correctText": "Xây dựng menu, công thức; kiểm soát chất lượng món, nguyên liệu và food cost"}, {"id": 321, "chapter": 3, "question": "Nhiệm vụ “kiểm soát chi phí” và “quản lý nguyên vật liệu” của nhà hàng nhằm mục tiêu chính nào?", "options": {"A": "Đảm bảo lợi nhuận và giảm lãng phí", "B": "Tăng số lượng món trong thực đơn", "C": "Thay thế nhân viên bằng máy móc", "D": "Giảm chất lượng món để bán rẻ"}, "correctLetter": "A", "correctText": "Đảm bảo lợi nhuận và giảm lãng phí"}, {"id": 322, "chapter": 3, "question": "Theo giáo trình, khung giờ cao điểm buổi tối của nhà hàng thường là:", "options": {"A": "18:00–21:00", "B": "11:00–13:30", "C": "21:00–23:30", "D": "06:00–09:00"}, "correctLetter": "A", "correctText": "18:00–21:00"}, {"id": 323, "chapter": 3, "question": "Nhân viên bếp dùng chung thớt cho thịt sống và rau ăn sống, thực phẩm nhập sau lại dùng trước. Những sai phạm này vi phạm các nguyên tắc nào?", "options": {"A": "Không vi phạm nguyên tắc nào", "B": "Chỉ vi phạm nguyên tắc phục vụ", "C": "Nhiễm chéo trong khâu chế biến và nguyên tắc FIFO/FEFO trong khâu bảo quản", "D": "Chỉ vi phạm nguyên tắc xử lý chất thải"}, "correctLetter": "C", "correctText": "Nhiễm chéo trong khâu chế biến và nguyên tắc FIFO/FEFO trong khâu bảo quản"}, {"id": 324, "chapter": 3, "question": "Theo bảng vai trò AI trong nhà hàng, ở hoạt động “Kho”, AI được ứng dụng để làm gì?", "options": {"A": "Viết nội dung marketing", "B": "Chatbot chăm sóc khách", "C": "Phân tích review", "D": "Dự báo nhu cầu nguyên liệu"}, "correctLetter": "D", "correctText": "Dự báo nhu cầu nguyên liệu"}, {"id": 325, "chapter": 3, "question": "Đặc điểm cần lưu ý của hình thức Take-away là gì?", "options": {"A": "Phục vụ nhiều món theo nghi thức", "B": "Nhanh, tiện lợi, cần bao bì phù hợp và kiểm soát nhiệt độ, chất lượng món", "C": "Khách ăn tại bàn với không gian sang trọng", "D": "Khách trả giá cố định, ăn không giới hạn"}, "correctLetter": "B", "correctText": "Nhanh, tiện lợi, cần bao bì phù hợp và kiểm soát nhiệt độ, chất lượng món"}, {"id": 326, "chapter": 3, "question": "Trong các chỉ tiêu nhà hàng, “Void” có nghĩa là gì?", "options": {"A": "Giảm giá", "B": "Lãng phí thực phẩm", "C": "Hủy giao dịch", "D": "Vòng quay bàn"}, "correctLetter": "C", "correctText": "Hủy giao dịch"}, {"id": 327, "chapter": 3, "question": "Công nghệ nào sau đây thuộc xu hướng chuyển đổi số trong nhà hàng?", "options": {"A": "Giảm nhựa dùng một lần", "B": "QR Menu, QR Ordering, kiosk tự gọi món", "C": "Phân loại rác", "D": "Sử dụng nguyên liệu địa phương"}, "correctLetter": "B", "correctText": "QR Menu, QR Ordering, kiosk tự gọi món"}, {"id": 328, "chapter": 3, "question": "Executive Chef, Sous Chef, Commis thuộc bộ phận nào?", "options": {"A": "Bộ phận Sales", "B": "Bộ phận bếp – Back of House (BOH)", "C": "Bộ phận phục vụ – Front of House (FOH)", "D": "Bộ phận hỗ trợ"}, "correctLetter": "B", "correctText": "Bộ phận bếp – Back of House (BOH)"}, {"id": 329, "chapter": 3, "question": "Đặc điểm nào sau đây thuộc nhà hàng chuỗi (Chain Restaurant)?", "options": {"A": "Mỗi chi nhánh tự thiết kế menu riêng hoàn toàn", "B": "Menu tương đối đồng nhất, quy trình chuẩn hóa, đào tạo thống nhất, mở rộng nhanh", "C": "Chỉ hoạt động trong thời gian ngắn", "D": "Không có nhận diện thương hiệu"}, "correctLetter": "B", "correctText": "Menu tương đối đồng nhất, quy trình chuẩn hóa, đào tạo thống nhất, mở rộng nhanh"}, {"id": 330, "chapter": 3, "question": "Vì sao chất lượng nhà hàng không chỉ đánh giá dựa trên món ăn?", "options": {"A": "Vì nhà hàng cung cấp đồng thời sản phẩm vật chất và dịch vụ; khách đánh giá toàn bộ quá trình phục vụ", "B": "Vì món ăn không quan trọng với khách", "C": "Vì khách chỉ quan tâm đến giá", "D": "Vì món ăn có thể lưu kho lâu dài"}, "correctLetter": "A", "correctText": "Vì nhà hàng cung cấp đồng thời sản phẩm vật chất và dịch vụ; khách đánh giá toàn bộ quá trình phục vụ"}, {"id": 331, "chapter": 3, "question": "Ưu điểm của nhà hàng độc lập (Independent Restaurant) là gì?", "options": {"A": "Hệ thống đào tạo thống nhất toàn cầu", "B": "Không phụ thuộc vào năng lực chủ đầu tư", "C": "Nhận diện thương hiệu cao và mở rộng nhanh", "D": "Linh hoạt trong quản lý, dễ thay đổi menu và xây dựng phong cách riêng"}, "correctLetter": "D", "correctText": "Linh hoạt trong quản lý, dễ thay đổi menu và xây dựng phong cách riêng"}, {"id": 332, "chapter": 3, "question": "Nhà hàng 200 chỗ cuối tuần đạt 95% số bàn sử dụng; khách chờ lâu để gọi món, nhận sai món, món ra không đồng thời, nhiều đánh giá tiêu cực. Giải pháp dài hạn phù hợp nhất là:", "options": {"A": "Yêu cầu khách tự ghi order trên giấy", "B": "Chuẩn hóa quy trình nhận – xác nhận order, ứng dụng POS/KDS truyền order đến bếp, dùng AI dự báo khách để bố trí nhân sự và chuẩn bị nguyên liệu trước ca", "C": "Giảm số bàn phục vụ xuống một nửa vĩnh viễn", "D": "Xóa các đánh giá tiêu cực trên mạng xã hội"}, "correctLetter": "B", "correctText": "Chuẩn hóa quy trình nhận – xác nhận order, ứng dụng POS/KDS truyền order đến bếp, dùng AI dự báo khách để bố trí nhân sự và chuẩn bị nguyên liệu trước ca"}, {"id": 333, "chapter": 3, "question": "Bài tập 1 Chương 3 yêu cầu sản phẩm cuối cùng là gì?", "options": {"A": "Bài thi viết cá nhân 60 phút", "B": "Video quảng cáo nhà hàng", "C": "Báo cáo nhóm và thuyết trình 10–15 phút", "D": "Một thực đơn in sẵn"}, "correctLetter": "C", "correctText": "Báo cáo nhóm và thuyết trình 10–15 phút"}, {"id": 334, "chapter": 3, "question": "Đặc điểm nào sau đây thuộc mô hình Cloud Kitchen?", "options": {"A": "Hoạt động trong thời gian giới hạn tại sự kiện", "B": "Không gian sang trọng, phục vụ nghi thức", "C": "Nhiều quầy hàng trong trung tâm thương mại", "D": "Tập trung delivery, chi phí mặt bằng phục vụ thấp, phụ thuộc nền tảng giao đồ ăn"}, "correctLetter": "D", "correctText": "Tập trung delivery, chi phí mặt bằng phục vụ thấp, phụ thuộc nền tảng giao đồ ăn"}, {"id": 335, "chapter": 3, "question": "Vì sao nhà hàng phải tổ chức nhân sự linh hoạt?", "options": {"A": "Vì lượng khách không phân bố đều trong ngày và chịu ảnh hưởng của cuối tuần, ngày lễ, mùa du lịch, thời tiết", "B": "Vì món ăn có thể chuẩn bị trước một tuần", "C": "Vì nhân viên nhà hàng không cần đào tạo", "D": "Vì nhà hàng chỉ mở vào buổi tối"}, "correctLetter": "A", "correctText": "Vì lượng khách không phân bố đều trong ngày và chịu ảnh hưởng của cuối tuần, ngày lễ, mùa du lịch, thời tiết"}, {"id": 336, "chapter": 3, "question": "Nội dung nào sau đây thuộc xu hướng “nhà hàng xanh”?", "options": {"A": "Giảm food waste và sử dụng nguyên liệu địa phương", "B": "Kiosk tự gọi món", "C": "Chatbot trả lời khách hàng", "D": "QR Payment và ví điện tử"}, "correctLetter": "A", "correctText": "Giảm food waste và sử dụng nguyên liệu địa phương"}];
+
+let shuffleQuestions = true;
+let shuffleOptions = true;
+let activeList = [];
+let currentIndex = 0;
+// Lưu kết quả theo id câu hỏi gốc: { chosenLetter: 'A', isCorrect: true, optionOrder: ['B','A','D','C'] }
+let userAnswers = {};
+
+function fisherYates(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getOptionOrderForQuestion(q) {
+  const existing = userAnswers[q.id]?.optionOrder;
+  if (existing && existing.length === 4) return existing;
+  const base = ['A', 'B', 'C', 'D'];
+  const order = shuffleOptions ? fisherYates(base) : base;
+  if (!userAnswers[q.id]) {
+    userAnswers[q.id] = { chosenLetter: null, isCorrect: null, optionOrder: order };
+  } else {
+    userAnswers[q.id].optionOrder = order;
+  }
+  return order;
+}
+
+function applyFilters() {
+  const chapVal = document.getElementById('chapterSelect').value;
+  let filtered = [];
+  if (chapVal === 'all') {
+    filtered = ALL_QUESTIONS.slice();
+  } else if (chapVal === 'wrong') {
+    filtered = ALL_QUESTIONS.filter(q => userAnswers[q.id] && userAnswers[q.id].isCorrect === false);
+    if (filtered.length === 0) {
+      alert('Hiện chưa có câu trả lời sai nào trong danh sách!');
+      document.getElementById('chapterSelect').value = 'all';
+      filtered = ALL_QUESTIONS.slice();
+    }
+  } else {
+    const cNum = Number(chapVal);
+    filtered = ALL_QUESTIONS.filter(q => q.chapter === cNum);
+  }
+
+  activeList = shuffleQuestions ? fisherYates(filtered) : filtered;
+  currentIndex = 0;
+  renderAll();
+}
+
+function toggleShuffleQuestions() {
+  shuffleQuestions = !shuffleQuestions;
+  const btn = document.getElementById('shuffleQBtn');
+  btn.textContent = 'Xáo trộn câu: ' + (shuffleQuestions ? 'BẬT' : 'TẮT');
+  btn.classList.toggle('btn-active', shuffleQuestions);
+  activeList = shuffleQuestions ? fisherYates(activeList) : activeList.slice().sort((a, b) => a.id - b.id);
+  currentIndex = 0;
+  renderAll();
+}
+
+function toggleShuffleOptions() {
+  shuffleOptions = !shuffleOptions;
+  const btn = document.getElementById('shuffleOBtn');
+  btn.textContent = 'Xáo trộn đáp án A-D: ' + (shuffleOptions ? 'BẬT' : 'TẮT');
+  btn.classList.toggle('btn-active', shuffleOptions);
+  // Làm mới thứ tự phương án cho các câu chưa trả lời
+  activeList.forEach(q => {
+    if (!userAnswers[q.id] || userAnswers[q.id].chosenLetter === null) {
+      userAnswers[q.id] = {
+        chosenLetter: null,
+        isCorrect: null,
+        optionOrder: shuffleOptions ? fisherYates(['A', 'B', 'C', 'D']) : ['A', 'B', 'C', 'D']
+      };
+    }
+  });
+  renderAll();
+}
+
+function resetCurrentSession() {
+  if (!confirm('Xóa kết quả làm bài của các câu đang hiển thị để làm lại từ đầu?')) return;
+  activeList.forEach(q => {
+    delete userAnswers[q.id];
+  });
+  currentIndex = 0;
+  renderAll();
+}
+
+function switchViewMode() {
+  const mode = document.getElementById('viewModeSelect').value;
+  document.getElementById('singleModeSection').style.display = mode === 'single' ? 'block' : 'none';
+  document.getElementById('listModeSection').style.display = mode === 'list' ? 'flex' : 'none';
+  renderAll();
+}
+
+function selectAnswer(qId, letter) {
+  const q = ALL_QUESTIONS.find(item => item.id === qId);
+  if (!q) return;
+  const isCorrect = (letter === q.correctLetter);
+  const currentOrder = userAnswers[qId]?.optionOrder || ['A', 'B', 'C', 'D'];
+  userAnswers[qId] = {
+    chosenLetter: letter,
+    isCorrect: isCorrect,
+    optionOrder: currentOrder
+  };
+  renderAll();
+}
+
+function getChapterName(chap) {
+  if (chap === 1) return 'Chương 1: Tổng quan về ngành Du lịch';
+  if (chap === 2) return 'Chương 2: Tổng quan về Khách sạn';
+  return 'Chương 3: Tổng quan về Nhà hàng';
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildQuestionHtml(q, displayIndex, totalCount, showNavButtons) {
+  const ansState = userAnswers[q.id] || { chosenLetter: null, isCorrect: null, optionOrder: null };
+  const order = getOptionOrderForQuestion(q);
+  const hasAnswered = ansState.chosenLetter !== null;
+
+  const displayLabels = ['A', 'B', 'C', 'D'];
+
+  let optionsHtml = '';
+  order.forEach((origLetter, idx) => {
+    const label = displayLabels[idx];
+    const optText = q.options[origLetter];
+    let cls = 'option-btn';
+    if (hasAnswered) {
+      if (origLetter === q.correctLetter) {
+        cls += ' correct';
+      } else if (origLetter === ansState.chosenLetter && !ansState.isCorrect) {
+        cls += ' wrong';
+      } else {
+        cls += ' dimmed';
+      }
+    }
+    const disabledAttr = hasAnswered ? 'disabled' : '';
+    optionsHtml += `
+      <button class="${cls}" ${disabledAttr} onclick="selectAnswer(${q.id}, '${origLetter}')">
+        <span class="opt-key">${label}</span>
+        <span>${escapeHtml(optText)}</span>
+      </button>
+    `;
+  });
+
+  let feedbackHtml = '';
+  if (hasAnswered) {
+    const fbClass = ansState.isCorrect ? 'feedback-box' : 'feedback-box is-wrong';
+    const statusText = ansState.isCorrect
+      ? 'Chính xác!'
+      : 'Chưa chính xác — Xem đáp án đúng bên dưới:';
+    feedbackHtml = `
+      <div class="${fbClass}" style="display:block;">
+        <div class="feedback-title">${statusText}</div>
+        <div class="feedback-detail">
+          <strong>Đáp án đúng:</strong> ${escapeHtml(q.correctText)} (phương án gốc ${q.correctLetter})
+        </div>
+      </div>
+    `;
+  }
+
+  let navHtml = '';
+  if (showNavButtons) {
+    const prevDisabled = currentIndex <= 0 ? 'disabled' : '';
+    const nextDisabled = currentIndex >= totalCount - 1 ? 'disabled' : '';
+    navHtml = `
+      <div class="nav-footer">
+        <div class="nav-left">
+          <button ${prevDisabled} onclick="goPrev()">← Câu trước</button>
+          <button class="btn-primary" ${nextDisabled} onclick="goNext()">Câu tiếp theo →</button>
+        </div>
+        <div class="nav-right">
+          ${hasAnswered ? `<button onclick="retrySingleQuestion(${q.id})">Chọn lại câu này</button>` : ''}
+        </div>
+      </div>
+    `;
+  } else if (hasAnswered) {
+    navHtml = `
+      <div class="nav-footer">
+        <div class="nav-right">
+          <button onclick="retrySingleQuestion(${q.id})">Chọn lại câu này</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return `
+    <div class="q-meta">
+      <div>
+        <span>Câu ${displayIndex + 1} / ${totalCount}</span>
+        <span class="badge-chap">${getChapterName(q.chapter)}</span>
+      </div>
+      <span class="badge-orig">Mã gốc: Câu ${q.id}</span>
+    </div>
+    <p class="q-text">${escapeHtml(q.question)}</p>
+    <div class="options-list">${optionsHtml}</div>
+    ${feedbackHtml}
+    ${navHtml}
+  `;
+}
+
+function retrySingleQuestion(qId) {
+  const order = userAnswers[qId]?.optionOrder || (shuffleOptions ? fisherYates(['A', 'B', 'C', 'D']) : ['A', 'B', 'C', 'D']);
+  userAnswers[qId] = {
+    chosenLetter: null,
+    isCorrect: null,
+    optionOrder: shuffleOptions ? fisherYates(['A', 'B', 'C', 'D']) : order
+  };
+  renderAll();
+}
+
+function goPrev() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderAll();
+  }
+}
+
+function goNext() {
+  if (currentIndex < activeList.length - 1) {
+    currentIndex++;
+    renderAll();
+  }
+}
+
+function jumpTo(idx) {
+  currentIndex = idx;
+  renderAll();
+}
+
+function updateStats() {
+  const total = activeList.length;
+  let answered = 0;
+  let correct = 0;
+  let wrong = 0;
+
+  activeList.forEach(q => {
+    const st = userAnswers[q.id];
+    if (st && st.chosenLetter !== null) {
+      answered++;
+      if (st.isCorrect) correct++;
+      else wrong++;
+    }
+  });
+
+  document.getElementById('statAnswered').textContent = `Đã làm: ${answered} / ${total}`;
+  document.getElementById('statScore').textContent = `Đúng: ${correct} · Sai: ${wrong}`;
+  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('jumpSummary').textContent = `${pct}% hoàn thành`;
+}
+
+function renderJumpGrid() {
+  const grid = document.getElementById('jumpGrid');
+  let html = '';
+  activeList.forEach((q, idx) => {
+    let cls = 'jump-btn';
+    if (idx === currentIndex) cls += ' current';
+    const st = userAnswers[q.id];
+    if (st && st.chosenLetter !== null) {
+      cls += st.isCorrect ? ' answered-ok' : ' answered-bad';
+    }
+    html += `<button class="${cls}" onclick="jumpTo(${idx})" title="Câu thứ ${idx + 1} (Gốc: Câu ${q.id})">${idx + 1}</button>`;
+  });
+  grid.innerHTML = html;
+}
+
+function renderAll() {
+  updateStats();
+  const mode = document.getElementById('viewModeSelect').value;
+
+  if (activeList.length === 0) {
+    document.getElementById('singleQuestionCard').innerHTML = '<p>Không có câu hỏi nào trong bộ lọc hiện tại.</p>';
+    document.getElementById('jumpGrid').innerHTML = '';
+    document.getElementById('listModeSection').innerHTML = '';
+    return;
+  }
+
+  if (mode === 'single') {
+    const q = activeList[currentIndex];
+    document.getElementById('singleQuestionCard').innerHTML = buildQuestionHtml(q, currentIndex, activeList.length, true);
+    renderJumpGrid();
+  } else {
+    const listSec = document.getElementById('listModeSection');
+    listSec.innerHTML = activeList.map((q, idx) => {
+      return `<div class="question-card">${buildQuestionHtml(q, idx, activeList.length, false)}</div>`;
+    }).join('');
+  }
+}
+
+// Khởi tạo ban đầu
+applyFilters();
+</script>
+</body>
+</html>
